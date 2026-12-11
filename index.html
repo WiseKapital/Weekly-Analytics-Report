@@ -3,1453 +3,324 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Weekly Analytics report - December 01 - 04</title>
-  
-  <!-- Tailwind CSS CDN -->
+  <title>Weekly Analytics report - December 01 - 11</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <!-- Google Fonts: Inter & Outfit -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Outfit', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #ebf1f6;
-      color: #1e293b;
-    }
-    
-    .bg-mint-header { background-color: #eaf3ed; }
-    .theme-header-aff { background-color: #1e293b; }
-    
-    .text-green-custom { color: #00b074; }
-    .text-red-custom { color: #e11d48; }
-    .bg-green-custom { background-color: #00e676; }
-    .bg-blue-custom { background-color: #1e60f2; }
-    .bg-purple-custom { background-color: #a855f7; }
-
-    /* Custom Scrollbar */
-    .custom-scrollbar::-webkit-scrollbar {
-      width: 5px;
-      height: 6px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-track {
-      background: #f1f5f9;
-      border-radius: 4px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 4px;
-    }
-
-    .excel-table {
-      border-collapse: collapse !important;
-      border: 1px solid #cbd5e1 !important;
-      width: 100%;
-    }
-    .excel-table th, 
-    .excel-table td {
-      border: 1px solid #cbd5e1 !important;
-    }
-    .excel-table thead th {
-      border: 1px solid #1e293b !important;
-    }
-
-    /* Glass card */
-    .glass-card {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
-    }
-    .glass-card:hover {
-      box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
-    }
+    body { font-family: 'Inter', sans-serif; background-color: #ebf1f6; color: #1e293b; }
+    .custom-scrollbar::-webkit-scrollbar { width: 5px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
   </style>
 </head>
 <body class="p-4 md:p-6 min-h-screen">
+<div class="max-w-[1400px] mx-auto space-y-6">
 
-  <div class="max-w-[1400px] mx-auto space-y-6">
-
-    <!-- ======================================================== -->
-    <!-- SECTION 1: WEEKLY ANALYTICS REPORT                       -->
-    <!-- ======================================================== -->
-
-    <!-- TOP HEADER -->
-    <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-3">
-      <h1 class="text-xl font-extrabold text-slate-900 tracking-tight">Weekly Analytics report</h1>
-      <span class="bg-slate-800 text-white text-xs font-bold px-3 py-1 rounded-full">December 01 - 04</span>
+  <!-- SECTION 1: WEEKLY ANALYTICS REPORT -->
+  <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-3">
+    <h1 class="text-xl font-extrabold text-slate-900 tracking-tight">Weekly Analytics report</h1>
+    <span class="bg-slate-800 text-white text-xs font-bold px-3 py-1 rounded-full">December 01 - 11</span>
+  </div>
+  <div id="weeklyKpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between min-h-[360px]">
+      <div><div class="flex items-center justify-between"><h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider">Registrations Share</h3><span class="text-xs font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">Total: 278</span></div><p class="text-xs text-slate-400 font-medium mt-0.5 mb-2">Combination of Media, Email &amp; Social</p></div>
+      <div class="relative h-60 w-full"><canvas id="chartRegShare"></canvas></div>
     </div>
-
-    <!-- 5 TOTALS KPI CARDS (SUMA EXACTA DE TODOS LOS CANALES) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-      
-      <!-- 1. TOTAL BUDGET ($367 MTD: MMR $164 + Email $121 + Social $82) -->
-      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
-        <div class="flex justify-between items-start">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">BUDGET</span>
-          <div class="w-7 h-7 rounded-lg bg-amber-50 text-amber-500 flex items-center justify-center text-xs">
-            <i class="fa-solid fa-folder"></i>
-          </div>
-        </div>
-        <div class="my-3 flex items-baseline gap-1.5">
-          <span class="text-3xl font-black text-slate-900 tracking-tight">$367</span>
-          <span class="text-xs font-bold text-slate-400">MTD</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <span class="px-2 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-bold text-slate-600">
-            KPI <span class="font-extrabold text-slate-800 ml-0.5">7.9k</span>
-          </span>
-          <span class="px-2 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-bold text-slate-600">
-            RR <span class="font-extrabold text-green-custom ml-0.5">2,844</span>
-          </span>
-        </div>
-      </div>
-
-      <!-- 2. TOTAL SIGNUPS (88 MTD: MMR 33 + Email 30 + Social 25) -->
-      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
-        <div class="flex justify-between items-start">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">SIGNUPS</span>
-          <div class="w-7 h-7 rounded-lg bg-blue-50 text-blue-500 flex items-center justify-center text-xs">
-            <i class="fa-solid fa-check"></i>
-          </div>
-        </div>
-        <div class="my-3 flex items-baseline gap-1.5">
-          <span class="text-3xl font-black text-slate-900 tracking-tight">88</span>
-          <span class="text-xs font-bold text-slate-400">MTD</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <span class="px-2 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-bold text-slate-600">
-            KPI <span class="font-extrabold text-slate-800 ml-0.5">1,674</span>
-          </span>
-          <span class="px-2 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-bold text-slate-600">
-            RR <span class="font-extrabold text-red-custom ml-0.5">682</span>
-          </span>
-        </div>
-      </div>
-
-      <!-- 3. TOTAL USERS (6 MTD: MMR 3 + Email 3 + Social 0) -->
-      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
-        <div class="flex justify-between items-start">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">USERS</span>
-          <div class="w-7 h-7 rounded-lg bg-purple-50 text-purple-500 flex items-center justify-center text-xs">
-            <i class="fa-regular fa-user"></i>
-          </div>
-        </div>
-        <div class="my-3 flex items-baseline gap-1.5">
-          <span class="text-3xl font-black text-slate-900 tracking-tight">6</span>
-          <span class="text-xs font-bold text-slate-400">MTD</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <span class="px-2 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-bold text-slate-600">
-            KPI <span class="font-extrabold text-slate-800 ml-0.5">335</span>
-          </span>
-          <span class="px-2 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-bold text-slate-600">
-            RR <span class="font-extrabold text-red-custom ml-0.5">47</span>
-          </span>
-        </div>
-      </div>
-
-      <!-- 4. TOTAL REVENUE ($848 MTD: MMR $410 + Email $438 + Social $0) -->
-      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
-        <div class="flex justify-between items-start">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">REVENUE</span>
-          <div class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-500 flex items-center justify-center text-xs">
-            <i class="fa-solid fa-dollar-sign"></i>
-          </div>
-        </div>
-        <div class="my-3 flex items-baseline gap-1.5">
-          <span class="text-3xl font-black text-slate-900 tracking-tight">$848</span>
-          <span class="text-xs font-bold text-slate-400">MTD</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <span class="px-2 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-bold text-slate-600">
-            KPI <span class="font-extrabold text-slate-800 ml-0.5">26.1k</span>
-          </span>
-          <span class="px-2 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-bold text-slate-600">
-            RR <span class="font-extrabold text-red-custom ml-0.5">6,572</span>
-          </span>
-        </div>
-      </div>
-
-      <!-- 5. TOTAL PROFIT ($481 MTD: MMR $246 + Email $317 + Social -$82) -->
-      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
-        <div class="flex justify-between items-start">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">PROFIT</span>
-          <div class="w-7 h-7 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center text-xs">
-            <i class="fa-solid fa-sack-dollar"></i>
-          </div>
-        </div>
-        <div class="my-3 flex items-baseline gap-1.5">
-          <span class="text-3xl font-black text-slate-900 tracking-tight">$481</span>
-          <span class="text-xs font-bold text-slate-400">MTD</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <span class="px-2 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-bold text-slate-600">
-            KPI <span class="font-extrabold text-slate-800 ml-0.5">18.2k</span>
-          </span>
-          <span class="px-2 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-bold text-slate-600">
-            RR <span class="font-extrabold text-red-custom ml-0.5">3,728</span>
-          </span>
-        </div>
-      </div>
-
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between min-h-[360px]">
+      <div><div class="flex items-center justify-between"><h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider">Users Share</h3><span class="text-xs font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">Total: 12</span></div><p class="text-xs text-slate-400 font-medium mt-0.5 mb-2">Combination of Media, Email &amp; Social</p></div>
+      <div class="relative h-60 w-full"><canvas id="chartUsersShare"></canvas></div>
     </div>
-
-    <!-- SHARES (3 DOUGHNUT CHARTS) -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      
-      <!-- 1. REGISTRATIONS SHARE -->
-      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between min-h-[380px]">
-        <div>
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider">Registrations Share</h3>
-            <span class="text-xs font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">Total: 88</span>
-          </div>
-          <p class="text-xs text-slate-400 font-medium mt-0.5 mb-2">Combination of Media, Email &amp; Social</p>
-        </div>
-        <div class="relative h-60 flex items-center justify-center w-full">
-          <canvas id="chartRegShare"></canvas>
-        </div>
-      </div>
-
-      <!-- 2. USERS SHARE -->
-      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between min-h-[380px]">
-        <div>
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider">Users Share</h3>
-            <span class="text-xs font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">Total: 6</span>
-          </div>
-          <p class="text-xs text-slate-400 font-medium mt-0.5 mb-2">Combination of Media, Email &amp; Social</p>
-        </div>
-        <div class="relative h-60 flex items-center justify-center w-full">
-          <canvas id="chartUsersShare"></canvas>
-        </div>
-      </div>
-
-      <!-- 3. REVENUE SHARE -->
-      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between min-h-[380px]">
-        <div>
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider">Revenue Share</h3>
-            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">Total: $848</span>
-          </div>
-          <p class="text-xs text-slate-400 font-medium mt-0.5 mb-2">Combination of Media, Email &amp; Social</p>
-        </div>
-        <div class="relative h-60 flex items-center justify-center w-full">
-          <canvas id="chartRevenueShare"></canvas>
-        </div>
-      </div>
-
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between min-h-[360px]">
+      <div><div class="flex items-center justify-between"><h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider">Revenue Share</h3><span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">Total: $1,562</span></div><p class="text-xs text-slate-400 font-medium mt-0.5 mb-2">Combination of Media, Email &amp; Social</p></div>
+      <div class="relative h-60 w-full"><canvas id="chartRevenueShare"></canvas></div>
     </div>
-
-
-    <!-- ======================================================== -->
-    <!-- SECTION 2: MMR MEDIA MANAGEMENT REPORT (DEC 01 - 04)     -->
-    <!-- ======================================================== -->
-
-    <!-- TOP HEADER -->
-    <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-3 mt-8">
-      <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">MMR Media Management Report</h2>
-      <span class="bg-slate-800 text-white text-xs font-bold px-3 py-1 rounded-full">December 01 - 04</span>
-    </div>
-
-    <!-- ROW 1: 5 TOP KPI CARDS -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-      
-      <!-- 1. BUDGET -->
-      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
-        <div class="flex justify-between items-start">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">BUDGET</span>
-          <div class="w-7 h-7 rounded-lg bg-amber-50 text-amber-500 flex items-center justify-center text-xs">
-            <i class="fa-solid fa-folder"></i>
-          </div>
-        </div>
-        <div class="my-3 flex items-baseline gap-1.5">
-          <span class="text-3xl font-black text-slate-900 tracking-tight">$164</span>
-          <span class="text-xs font-bold text-slate-400">TOTAL</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <span class="px-2 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-bold text-slate-600">
-            KPI <span class="font-extrabold text-slate-800 ml-0.5">$5,500</span>
-          </span>
-          <span class="px-2 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-bold text-slate-600">
-            RR <span class="font-extrabold text-green-custom ml-0.5">$164</span>
-          </span>
-        </div>
-      </div>
-
-      <!-- 2. SIGNUPS -->
-      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
-        <div class="flex justify-between items-start">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">SIGNUPS</span>
-          <div class="w-7 h-7 rounded-lg bg-blue-50 text-blue-500 flex items-center justify-center text-xs">
-            <i class="fa-solid fa-check"></i>
-          </div>
-        </div>
-        <div class="my-3 flex items-baseline gap-1.5">
-          <span class="text-3xl font-black text-slate-900 tracking-tight">33</span>
-          <span class="text-xs font-bold text-slate-400">TOTAL</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <span class="px-2 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-bold text-slate-600">
-            KPI <span class="font-extrabold text-slate-800 ml-0.5">1,000</span>
-          </span>
-          <span class="px-2 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-bold text-slate-600">
-            RR <span class="font-extrabold text-red-custom ml-0.5">256</span>
-          </span>
-        </div>
-      </div>
-
-      <!-- 3. USERS -->
-      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
-        <div class="flex justify-between items-start">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">USERS</span>
-          <div class="w-7 h-7 rounded-lg bg-purple-50 text-purple-500 flex items-center justify-center text-xs">
-            <i class="fa-regular fa-user"></i>
-          </div>
-        </div>
-        <div class="my-3 flex items-baseline gap-1.5">
-          <span class="text-3xl font-black text-slate-900 tracking-tight">3</span>
-          <span class="text-xs font-bold text-slate-400">TOTAL</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <span class="px-2 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-bold text-slate-600">
-            KPI <span class="font-extrabold text-slate-800 ml-0.5">250</span>
-          </span>
-          <span class="px-2 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-bold text-slate-600">
-            RR <span class="font-extrabold text-red-custom ml-0.5">24</span>
-          </span>
-        </div>
-      </div>
-
-      <!-- 4. REVENUE -->
-      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
-        <div class="flex justify-between items-start">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">REVENUE</span>
-          <div class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-500 flex items-center justify-center text-xs">
-            <i class="fa-solid fa-dollar-sign"></i>
-          </div>
-        </div>
-        <div class="my-3 flex items-baseline gap-1.5">
-          <span class="text-3xl font-black text-slate-900 tracking-tight">$410</span>
-          <span class="text-xs font-bold text-slate-400">TOTAL</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <span class="px-2 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-bold text-slate-600">
-            KPI <span class="font-extrabold text-slate-800 ml-0.5">$16,500</span>
-          </span>
-          <span class="px-2 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-bold text-slate-600">
-            RR <span class="font-extrabold text-red-custom ml-0.5">$410</span>
-          </span>
-        </div>
-      </div>
-
-      <!-- 5. PROFIT -->
-      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
-        <div class="flex justify-between items-start">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">PROFIT</span>
-          <div class="w-7 h-7 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center text-xs">
-            <i class="fa-solid fa-sack-dollar"></i>
-          </div>
-        </div>
-        <div class="my-3 flex items-baseline gap-1.5">
-          <span class="text-3xl font-black text-slate-900 tracking-tight">$246</span>
-          <span class="text-xs font-bold text-slate-400">TOTAL</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <span class="px-2 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-bold text-slate-600">
-            KPI <span class="font-extrabold text-slate-800 ml-0.5">$11,000</span>
-          </span>
-          <span class="px-2 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-bold text-slate-600">
-            RR <span class="font-extrabold text-red-custom ml-0.5">$246</span>
-          </span>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- ROW 2: 5 BREAKDOWN CARDS -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-      
-      <!-- 1. BUDGET BREAKDOWN ($164) -->
-      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex flex-col min-h-[290px]">
-        <div class="bg-[#fffbeb] text-[#b45309] font-extrabold text-[11px] uppercase tracking-wider py-1 rounded-md text-center mb-4">
-          BUDGET
-        </div>
-        <div class="space-y-3.5 flex-1">
-          <div>
-            <div class="flex justify-between text-xs font-extrabold text-slate-800 mb-0.5">
-              <span>WIZ</span><span>$150</span>
-            </div>
-            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-              <div class="bg-amber-500 h-full rounded-full" style="width: 100%;"></div>
-            </div>
-          </div>
-          <div>
-            <div class="flex justify-between text-xs font-extrabold text-slate-800 mb-0.5">
-              <span>SPI</span><span>$14</span>
-            </div>
-            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-              <div class="bg-amber-500 h-full rounded-full" style="width: 9.3%;"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 2. SIGNUPS BREAKDOWN (COMPLETE 33) -->
-      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex flex-col min-h-[290px]">
-        <div class="bg-[#eff6ff] text-[#1d4ed8] font-extrabold text-[11px] uppercase tracking-wider py-1 rounded-md text-center mb-4">
-          SIGNUPS
-        </div>
-        <div class="space-y-2.5 overflow-y-auto pr-1.5 custom-scrollbar flex-1 max-h-[225px]">
-          <div>
-            <div class="flex justify-between text-xs font-extrabold text-slate-800 mb-0.5"><span>CSH</span><span>16</span></div>
-            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"><div class="bg-[#1e60f2] h-full rounded-full" style="width: 100%;"></div></div>
-          </div>
-          <div>
-            <div class="flex justify-between text-xs font-extrabold text-slate-800 mb-0.5"><span>VENE</span><span>6</span></div>
-            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"><div class="bg-[#1e60f2] h-full rounded-full" style="width: 37.5%;"></div></div>
-          </div>
-          <div>
-            <div class="flex justify-between text-xs font-extrabold text-slate-800 mb-0.5"><span>SIGB</span><span>5</span></div>
-            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"><div class="bg-[#1e60f2] h-full rounded-full" style="width: 31.3%;"></div></div>
-          </div>
-          <div>
-            <div class="flex justify-between text-xs font-extrabold text-slate-800 mb-0.5"><span>WIZ</span><span>4</span></div>
-            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"><div class="bg-[#1e60f2] h-full rounded-full" style="width: 25%;"></div></div>
-          </div>
-          <div>
-            <div class="flex justify-between text-xs font-extrabold text-slate-800 mb-0.5"><span>WDG</span><span>1</span></div>
-            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"><div class="bg-[#1e60f2] h-full rounded-full" style="width: 6.3%;"></div></div>
-          </div>
-          <div>
-            <div class="flex justify-between text-xs font-extrabold text-slate-800 mb-0.5"><span>ADM</span><span>1</span></div>
-            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"><div class="bg-[#1e60f2] h-full rounded-full" style="width: 6.3%;"></div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. USERS BREAKDOWN (3) -->
-      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex flex-col min-h-[290px]">
-        <div class="bg-[#faf5ff] text-[#7e22ce] font-extrabold text-[11px] uppercase tracking-wider py-1 rounded-md text-center mb-4">
-          USERS
-        </div>
-        <div class="space-y-3.5 flex-1">
-          <div>
-            <div class="flex justify-between text-xs font-extrabold text-slate-800 mb-1">
-              <span>CSH</span><span>1</span>
-            </div>
-            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-              <div class="bg-[#a855f7] h-full rounded-full" style="width: 100%;"></div>
-            </div>
-          </div>
-          <div>
-            <div class="flex justify-between text-xs font-extrabold text-slate-800 mb-1">
-              <span>SIGB</span><span>1</span>
-            </div>
-            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-              <div class="bg-[#a855f7] h-full rounded-full" style="width: 100%;"></div>
-            </div>
-          </div>
-          <div>
-            <div class="flex justify-between text-xs font-extrabold text-slate-800 mb-1">
-              <span>WIZ</span><span>1</span>
-            </div>
-            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-              <div class="bg-[#a855f7] h-full rounded-full" style="width: 100%;"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4. REVENUE BREAKDOWN ($410) -->
-      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex flex-col min-h-[290px]">
-        <div class="bg-[#f0fdf4] text-[#15803d] font-extrabold text-[11px] uppercase tracking-wider py-1 rounded-md text-center mb-4">
-          REVENUE
-        </div>
-        <div class="space-y-3.5 flex-1">
-          <div>
-            <div class="flex justify-between text-xs font-extrabold text-slate-800 mb-1">
-              <span>WIZ</span><span>$150</span>
-            </div>
-            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-              <div class="bg-[#00e676] h-full rounded-full" style="width: 100%;"></div>
-            </div>
-          </div>
-          <div>
-            <div class="flex justify-between text-xs font-extrabold text-slate-800 mb-1">
-              <span>CSH</span><span>$140</span>
-            </div>
-            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-              <div class="bg-[#00e676] h-full rounded-full" style="width: 93.3%;"></div>
-            </div>
-          </div>
-          <div>
-            <div class="flex justify-between text-xs font-extrabold text-slate-800 mb-1">
-              <span>SIGB</span><span>$120</span>
-            </div>
-            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-              <div class="bg-[#00e676] h-full rounded-full" style="width: 80%;"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 5. PROFIT BREAKDOWN ($246) -->
-      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex flex-col min-h-[290px]">
-        <div class="bg-[#f0fdfa] text-[#0f766e] font-extrabold text-[11px] uppercase tracking-wider py-1 rounded-md text-center mb-4">
-          PROFIT
-        </div>
-        <div class="space-y-3.5 flex-1">
-          <div>
-            <div class="flex justify-between text-xs font-extrabold text-slate-800 mb-1">
-              <span>CSH</span><span>$140</span>
-            </div>
-            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-              <div class="bg-[#0d9488] h-full rounded-full" style="width: 100%;"></div>
-            </div>
-          </div>
-          <div>
-            <div class="flex justify-between text-xs font-extrabold text-slate-800 mb-1">
-              <span>SIGB</span><span>$120</span>
-            </div>
-            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-              <div class="bg-[#0d9488] h-full rounded-full" style="width: 85.7%;"></div>
-            </div>
-          </div>
-          <div>
-            <div class="flex justify-between text-xs font-extrabold text-red-500 mb-1">
-              <span>SPI</span><span>-$14</span>
-            </div>
-            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-              <div class="bg-red-500 h-full rounded-full" style="width: 10%;"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- ROW 3: 2 DONUT CHARTS (MMR PARTNER SHARE) -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-      
-      <!-- LEFT: SIGNUPS SHARE BY PARTNER (33 TOTAL) -->
-      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-1">
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-blue-50 text-blue-700 border border-blue-200 uppercase tracking-wider">
-              SIGNUPS SHARE
-            </span>
-            <div class="flex items-center gap-3 text-xs">
-              <span class="text-slate-500">TOTAL <strong class="text-slate-900 ml-0.5">33</strong></span>
-              <span class="text-slate-500">KPI <strong class="text-slate-900 ml-0.5">1,000</strong></span>
-            </div>
-          </div>
-          <h3 class="text-sm font-bold text-slate-900 tracking-tight">Signups Distribution by Media Partner</h3>
-        </div>
-
-        <div class="relative h-64 w-full flex items-center justify-center my-3">
-          <canvas id="cplLeadShareChart"></canvas>
-          <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-            <span class="text-3xl font-black text-slate-900 tracking-tight">33</span>
-            <span class="text-[10px] font-extrabold text-slate-400 tracking-wider uppercase mt-0.5">TOTAL SIGNUPS</span>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-50">
-          <div class="bg-slate-50/70 border border-slate-100 rounded-xl p-2 flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#1e60f2] flex-shrink-0"></span>
-            <span class="font-bold text-xs text-slate-900 truncate">CSH: 16 (48.5%)</span>
-          </div>
-          <div class="bg-slate-50/70 border border-slate-100 rounded-xl p-2 flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#a855f7] flex-shrink-0"></span>
-            <span class="font-bold text-xs text-slate-900 truncate">VENE: 6 (18.2%)</span>
-          </div>
-          <div class="bg-slate-50/70 border border-slate-100 rounded-xl p-2 flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#00e676] flex-shrink-0"></span>
-            <span class="font-bold text-xs text-slate-900 truncate">Otros: 11 (33.3%)</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- RIGHT: REVENUE SHARE BY PARTNER ($410 TOTAL) -->
-      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-1">
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 uppercase tracking-wider">
-              REVENUE SHARE
-            </span>
-            <div class="flex items-center gap-3 text-xs">
-              <span class="text-slate-500">TOTAL <strong class="text-slate-900 ml-0.5">$410</strong></span>
-              <span class="text-slate-500">KPI <strong class="text-slate-900 ml-0.5">$16.5k</strong></span>
-            </div>
-          </div>
-          <h3 class="text-sm font-bold text-slate-900 tracking-tight">Revenue Distribution by Media Partner</h3>
-        </div>
-
-        <div class="relative h-64 w-full flex items-center justify-center my-3">
-          <canvas id="cprPerformanceChart"></canvas>
-          <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-            <span class="text-3xl font-black text-slate-900 tracking-tight">$410</span>
-            <span class="text-[10px] font-extrabold text-slate-400 tracking-wider uppercase mt-0.5">TOTAL REVENUE</span>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-50">
-          <div class="bg-slate-50/70 border border-slate-100 rounded-xl p-2 flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#00e676] flex-shrink-0"></span>
-            <span class="font-bold text-xs text-slate-900 truncate">WIZ: $150 (36.6%)</span>
-          </div>
-          <div class="bg-slate-50/70 border border-slate-100 rounded-xl p-2 flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#1e60f2] flex-shrink-0"></span>
-            <span class="font-bold text-xs text-slate-900 truncate">CSH: $140 (34.1%)</span>
-          </div>
-          <div class="bg-slate-50/70 border border-slate-100 rounded-xl p-2 flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#f59e0b] flex-shrink-0"></span>
-            <span class="font-bold text-xs text-slate-900 truncate">SIGB: $120 (29.3%)</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-
-    <!-- ======================================================== -->
-    <!-- SECTION 3: EMAIL REPORT DEC 01 - 04 (IMAGE 1 DATA)       -->
-    <!-- ======================================================== -->
-
-    <!-- TOP HEADER -->
-    <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 mt-8">
-      <div class="flex items-center gap-3">
-        <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Email report</h2>
-        <span class="bg-slate-800 text-white text-xs font-bold px-3 py-1 rounded-full">December 01 - 04</span>
-      </div>
-      <div class="flex items-center gap-2 text-xs font-semibold text-slate-500">
-        <span class="bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200 font-mono">2026-12-01 to 2026-12-04</span>
-      </div>
-    </div>
-
-    <!-- 10 TOP KPI CARDS (FROM IMAGE 1) -->
-    <div class="grid grid-cols-2 sm:grid-cols-5 xl:grid-cols-10 gap-3">
-      
-      <!-- 1. DELIVERED -->
-      <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
-        <span class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">DELIVERED</span>
-        <span class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight my-1">45,738</span>
-        <span class="text-[11px] font-medium text-slate-400">Filtered sent</span>
-      </div>
-
-      <!-- 2. OPEN -->
-      <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
-        <span class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">OPEN</span>
-        <span class="text-xl sm:text-2xl font-black text-green-custom tracking-tight my-1">4,510</span>
-        <span class="text-[11px] font-bold text-green-custom">9.86% Open Rate</span>
-      </div>
-
-      <!-- 3. CLICK -->
-      <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
-        <span class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">CLICK</span>
-        <span class="text-xl sm:text-2xl font-black text-blue-custom tracking-tight my-1">176</span>
-        <span class="text-[11px] font-bold text-blue-custom">0.38% Click Rate <span class="text-slate-400 font-medium ml-1">RR: 1,364</span></span>
-      </div>
-
-      <!-- 4. BOUNCED -->
-      <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
-        <span class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">BOUNCED</span>
-        <span class="text-xl sm:text-2xl font-black text-red-custom tracking-tight my-1">77</span>
-        <span class="text-[11px] font-medium text-slate-400">0.17% bounce</span>
-      </div>
-
-      <!-- 5. UNSUB / BLOCK -->
-      <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
-        <span class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">UNSUB / BLOCK</span>
-        <span class="text-xl sm:text-2xl font-black text-purple-600 tracking-tight my-1">2</span>
-        <span class="text-[11px] font-medium text-slate-400">Total opt-outs</span>
-      </div>
-
-      <!-- 6. REGISTRATION -->
-      <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
-        <span class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">REGISTRATION</span>
-        <span class="text-xl sm:text-2xl font-black text-amber-600 tracking-tight my-1">30</span>
-        <div class="text-[10px] font-bold text-slate-600 truncate">
-          KPI: 450 <span class="text-slate-300">•</span> <span class="text-red-custom">RR: 233</span>
-        </div>
-      </div>
-
-      <!-- 7. USERS -->
-      <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
-        <span class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">USERS</span>
-        <span class="text-xl sm:text-2xl font-black text-indigo-600 tracking-tight my-1">3</span>
-        <div class="text-[10px] font-bold text-slate-600 truncate">
-          KPI: 40 <span class="text-slate-300">•</span> <span class="text-red-custom">RR: 23</span>
-        </div>
-      </div>
-
-      <!-- 8. REVENUE -->
-      <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
-        <span class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">REVENUE</span>
-        <span class="text-xl sm:text-2xl font-black text-green-custom tracking-tight my-1">$438</span>
-        <div class="text-[10px] font-bold text-slate-600 truncate">
-          KPI: $4.4k <span class="text-slate-300">•</span> <span class="text-red-custom">RR: $3.4k</span>
-        </div>
-      </div>
-
-      <!-- 9. BUDGET -->
-      <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
-        <span class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">BUDGET</span>
-        <span class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight my-1">$121</span>
-        <div class="text-[10px] font-bold text-slate-600 truncate">
-          KPI: $0.9k <span class="text-green-custom">•</span> <span class="text-green-custom">RR: $0.9k</span>
-        </div>
-      </div>
-
-      <!-- 10. PROFIT -->
-      <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
-        <span class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">PROFIT</span>
-        <span class="text-xl sm:text-2xl font-black text-green-custom tracking-tight my-1">$317</span>
-        <div class="text-[10px] font-bold text-slate-600 truncate">
-          KPI: $3.5k <span class="text-slate-300">•</span> <span class="text-red-custom">RR: $2.5k</span>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- EMAIL PERFORMANCE BY ESP TABLE (FROM IMAGE 1) -->
-    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-100">
-        <div class="flex items-center gap-3 flex-wrap">
-          <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">EMAIL PERFORMANCE BY ESP</h3>
-          <span class="text-[11px] font-bold text-rose-600">Daily update 11:00 AM, Cancun, Mexico (Yesterday Data)</span>
-          <span class="bg-slate-800 text-white text-[10px] font-bold px-2 py-0.5 rounded">Show All</span>
-        </div>
-        <div class="text-xs font-semibold text-slate-500">
-          Period: 2026-12-01 to 2026-12-04 • <span class="text-amber-600 font-bold">CSVs: 3 of 4 days</span>
-        </div>
-      </div>
-      <div class="overflow-x-auto">
-        <table class="w-full text-xs text-right">
-          <thead class="bg-[#455841] text-white text-[11px] uppercase tracking-wider font-bold">
-            <tr>
-              <th class="py-3 px-4 text-left font-bold">ESP ▲</th>
-              <th class="py-3 px-4 text-center font-bold">DOMAINS</th>
-              <th class="py-3 px-4 text-right font-bold">VOLUME</th>
-              <th class="py-3 px-4 text-right font-bold">Delivered</th>
-              <th class="py-3 px-4 text-right font-bold">Soft Bounce</th>
-              <th class="py-3 px-4 text-right font-bold">Hard Bounce</th>
-              <th class="py-3 px-4 text-right font-bold">Opened</th>
-              <th class="py-3 px-4 text-right font-bold">Clicks</th>
-              <th class="py-3 px-4 text-right font-bold">SIGNUPS</th>
-              <th class="py-3 px-4 text-right font-bold">PLAYERS</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100 text-slate-700 font-semibold">
-            <tr class="hover:bg-slate-50/70">
-              <td class="py-3 px-4 text-left font-extrabold text-slate-900">MLJ (Mailjet) IP 1</td>
-              <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 bg-slate-100 rounded text-slate-700 font-bold text-[11px]">16</span></td>
-              <td class="py-3 px-4 text-slate-900 font-mono">924</td>
-              <td class="py-3 px-4 text-slate-900 font-mono">923</td>
-              <td class="py-3 px-4 text-amber-600 font-mono">1</td>
-              <td class="py-3 px-4 text-slate-400 font-mono">0</td>
-              <td class="py-3 px-4 text-green-custom font-extrabold font-mono">347</td>
-              <td class="py-3 px-4 text-blue-custom font-extrabold font-mono">24</td>
-              <td class="py-3 px-4 text-amber-600 font-mono">20</td>
-              <td class="py-3 px-4 text-indigo-600 font-mono">1</td>
-            </tr>
-            <tr class="hover:bg-slate-50/70">
-              <td class="py-3 px-4 text-left font-extrabold text-slate-900">MLJ (Mailjet) IP 2</td>
-              <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 bg-slate-100 rounded text-slate-700 font-bold text-[11px]">15</span></td>
-              <td class="py-3 px-4 text-slate-900 font-mono">816</td>
-              <td class="py-3 px-4 text-slate-900 font-mono">815</td>
-              <td class="py-3 px-4 text-amber-600 font-mono">1</td>
-              <td class="py-3 px-4 text-slate-400 font-mono">0</td>
-              <td class="py-3 px-4 text-green-custom font-extrabold font-mono">322</td>
-              <td class="py-3 px-4 text-blue-custom font-extrabold font-mono">2</td>
-              <td class="py-3 px-4 text-amber-600 font-mono">1</td>
-              <td class="py-3 px-4 text-slate-400 font-mono">0</td>
-            </tr>
-            <tr class="hover:bg-slate-50/70">
-              <td class="py-3 px-4 text-left font-extrabold text-slate-900">MLJ (Mailjet) IP 3 / SH</td>
-              <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 bg-slate-100 rounded text-slate-700 font-bold text-[11px]">7</span></td>
-              <td class="py-3 px-4 text-slate-900 font-mono">924</td>
-              <td class="py-3 px-4 text-slate-900 font-mono">924</td>
-              <td class="py-3 px-4 text-slate-400 font-mono">0</td>
-              <td class="py-3 px-4 text-slate-400 font-mono">0</td>
-              <td class="py-3 px-4 text-green-custom font-extrabold font-mono">152</td>
-              <td class="py-3 px-4 text-blue-custom font-extrabold font-mono">9</td>
-              <td class="py-3 px-4 text-slate-400 font-mono">0</td>
-              <td class="py-3 px-4 text-slate-400 font-mono">0</td>
-            </tr>
-            <tr class="hover:bg-slate-50/70">
-              <td class="py-3 px-4 text-left font-extrabold text-slate-900">SEG (Sendgrid) IP 1</td>
-              <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 bg-slate-100 rounded text-slate-700 font-bold text-[11px]">18</span></td>
-              <td class="py-3 px-4 text-slate-900 font-mono">21,587</td>
-              <td class="py-3 px-4 text-slate-900 font-mono">21,548</td>
-              <td class="py-3 px-4 text-amber-600 font-mono">37</td>
-              <td class="py-3 px-4 text-red-custom font-mono">2</td>
-              <td class="py-3 px-4 text-green-custom font-extrabold font-mono">635</td>
-              <td class="py-3 px-4 text-blue-custom font-extrabold font-mono">61</td>
-              <td class="py-3 px-4 text-amber-600 font-mono">1</td>
-              <td class="py-3 px-4 text-slate-400 font-mono">0</td>
-            </tr>
-            <tr class="hover:bg-slate-50/70">
-              <td class="py-3 px-4 text-left font-extrabold text-slate-900">SEG (Sendgrid) IP 2 / SH</td>
-              <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 bg-slate-100 rounded text-slate-700 font-bold text-[11px]">16</span></td>
-              <td class="py-3 px-4 text-slate-900 font-mono">21,564</td>
-              <td class="py-3 px-4 text-slate-900 font-mono">21,528</td>
-              <td class="py-3 px-4 text-amber-600 font-mono">36</td>
-              <td class="py-3 px-4 text-slate-400 font-mono">0</td>
-              <td class="py-3 px-4 text-green-custom font-extrabold font-mono">3,054</td>
-              <td class="py-3 px-4 text-blue-custom font-extrabold font-mono">80</td>
-              <td class="py-3 px-4 text-amber-600 font-mono">8</td>
-              <td class="py-3 px-4 text-indigo-600 font-mono">2</td>
-            </tr>
-          </tbody>
-          <tfoot class="border-t-2 border-slate-300 bg-slate-50 font-black text-slate-900">
-            <tr>
-              <td class="py-3 px-4 text-left font-black">Grand total</td>
-              <td class="py-3 px-4 text-center text-xs font-bold text-slate-600">72 <span class="text-[10px] text-slate-400">(36 uniq.)</span></td>
-              <td class="py-3 px-4 font-black font-mono">45,815</td>
-              <td class="py-3 px-4 font-black font-mono">45,738</td>
-              <td class="py-3 px-4 text-amber-600 font-black font-mono">75</td>
-              <td class="py-3 px-4 text-red-custom font-black font-mono">2</td>
-              <td class="py-3 px-4 text-green-custom font-black font-mono">4,510</td>
-              <td class="py-3 px-4 text-blue-custom font-black font-mono">176</td>
-              <td class="py-3 px-4 text-amber-600 font-black font-mono">30</td>
-              <td class="py-3 px-4 text-indigo-600 font-black font-mono">3</td>
-            </tr>
-          </tfoot>
-        </table>
-      </div>
-    </section>
-
-
-    <!-- ======================================================== -->
-    <!-- SECTION 4: SOCIAL REPORT (IMAGE 2 DATA)                  -->
-    <!-- ======================================================== -->
-
-    <!-- TOP HEADER -->
-    <header class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 mt-8 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Social report</h2>
-        <span class="bg-slate-800 text-white text-xs font-bold px-3 py-1 rounded-full">December 01 - 04</span>
-      </div>
-
-      <div class="hidden sm:flex items-center gap-3">
-        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
-          <i class="fa-solid fa-chart-line mr-1.5 text-indigo-600"></i> Full Ads Breakdown
-        </span>
-      </div>
-    </header>
-
-    <!-- 7 TOP KPI CARDS (FROM IMAGE 2) -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
-      
-      <!-- 1. BUDGET -->
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
-        <div class="flex items-center justify-between text-slate-500 mb-1">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">BUDGET</span>
-          <div class="w-6 h-6 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
-            <i class="fa-solid fa-wallet text-[10px]"></i>
-          </div>
-        </div>
-        <div class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight my-1.5">$82</div>
-        <div class="flex items-center gap-1 flex-wrap">
-          <span class="text-[10px] font-bold text-slate-700 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded">KPI: $1500</span>
-          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded border bg-rose-50 text-rose-600 border-rose-200">RR: $635</span>
-        </div>
-      </div>
-
-      <!-- 2. META CLICKS -->
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
-        <div class="flex items-center justify-between text-slate-500 mb-1">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">META CLICKS</span>
-          <div class="w-6 h-6 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
-            <i class="fa-solid fa-arrow-pointer text-[10px]"></i>
-          </div>
-        </div>
-        <div class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight my-1.5">294</div>
-        <div class="text-[10px] font-semibold text-slate-400">Ad link clicks</div>
-      </div>
-
-      <!-- 3. PRODUCT CLICKS -->
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
-        <div class="flex items-center justify-between text-slate-500 mb-1">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">PRODUCT CLICKS</span>
-          <div class="w-6 h-6 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center">
-            <i class="fa-solid fa-bullseye text-[10px]"></i>
-          </div>
-        </div>
-        <div class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight my-1.5">29</div>
-        <div class="flex items-center gap-1 flex-wrap">
-          <span class="text-[10px] font-bold text-slate-700 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded">KPI: 2,450</span>
-          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded border bg-rose-50 text-rose-600 border-rose-200">RR: 224</span>
-        </div>
-      </div>
-
-      <!-- 4. SIGNUPS -->
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
-        <div class="flex items-center justify-between text-slate-500 mb-1">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">SIGNUPS</span>
-          <div class="w-6 h-6 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
-            <i class="fa-solid fa-user-plus text-[10px]"></i>
-          </div>
-        </div>
-        <div class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight my-1.5">25</div>
-        <div class="flex items-center gap-1 flex-wrap">
-          <span class="text-[10px] font-bold text-slate-700 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded">KPI: 224</span>
-          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded border bg-rose-50 text-rose-600 border-rose-200">RR: 194</span>
-        </div>
-      </div>
-
-      <!-- 5. USERS (FTD) -->
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
-        <div class="flex items-center justify-between text-slate-500 mb-1">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">USERS (FTD)</span>
-          <div class="w-6 h-6 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">
-            <i class="fa-regular fa-circle-check text-[10px]"></i>
-          </div>
-        </div>
-        <div class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight my-1.5">0</div>
-        <div class="flex items-center gap-1 flex-wrap">
-          <span class="text-[10px] font-bold text-slate-700 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded">KPI: 45</span>
-          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded border bg-rose-50 text-rose-600 border-rose-200">RR: 0</span>
-        </div>
-      </div>
-
-      <!-- 6. REVENUE -->
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
-        <div class="flex items-center justify-between text-slate-500 mb-1">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">REVENUE</span>
-          <div class="w-6 h-6 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
-            <i class="fa-solid fa-dollar-sign text-[10px]"></i>
-          </div>
-        </div>
-        <div class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight my-1.5">$0</div>
-        <div class="flex items-center gap-1 flex-wrap">
-          <span class="text-[10px] font-bold text-slate-700 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded">KPI: $5,200</span>
-          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded border bg-rose-50 text-rose-600 border-rose-200">RR: $0</span>
-        </div>
-      </div>
-
-      <!-- 7. PROFIT -->
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
-        <div class="flex items-center justify-between text-slate-500 mb-1">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">PROFIT</span>
-          <div class="w-6 h-6 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center">
-            <i class="fa-solid fa-arrow-trend-up text-[10px]"></i>
-          </div>
-        </div>
-        <div class="text-2xl sm:text-3xl font-black text-rose-600 tracking-tight my-1.5">-$82</div>
-        <div class="flex items-center gap-1 flex-wrap">
-          <span class="text-[10px] font-bold text-slate-700 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded">KPI: $3,700</span>
-          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded border bg-rose-50 text-rose-600 border-rose-200">RR: -$635</span>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- TABLES: META & INSTAGRAM (FROM IMAGE 2) -->
-    <div class="space-y-6">
-
-      <!-- 1. META (FACEBOOK ADS) TABLE -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-        <div class="p-4 bg-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-100">
-          <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center text-sm shadow-sm">
-              <i class="fa-brands fa-facebook-f"></i>
-            </div>
-            <h3 class="text-base font-extrabold text-slate-900 tracking-tight">Meta (Facebook Ads)</h3>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-lg text-xs font-bold border border-slate-200">Budget: $818.00</span>
-            <span class="px-3 py-1 bg-blue-50 text-blue-700 rounded-lg text-xs font-extrabold border border-blue-200">Spent: $58.00</span>
-          </div>
-        </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs text-right border-collapse">
-            <thead class="bg-[#f8fafc] text-slate-700 text-[10px] uppercase font-bold border-b border-slate-200">
-              <tr>
-                <th rowspan="2" class="py-2.5 px-3 text-left font-black border-r border-slate-200">Campaign (Brand)</th>
-                <th colspan="5" class="py-1 px-2 text-center border-r border-slate-200 bg-slate-100/60 font-black">BUDGET</th>
-                <th colspan="4" class="py-1 px-2 text-center border-r border-slate-200 bg-blue-50/40 font-black">META VIEWS</th>
-                <th colspan="2" class="py-1 px-2 text-center border-r border-slate-200 bg-amber-50/40 font-black">PRODUCT VIEWS</th>
-                <th colspan="4" class="py-1 px-2 text-center border-r border-slate-200 bg-indigo-50/40 font-black">PRODUCT CLICKS</th>
-                <th class="py-1 px-2 text-center border-r border-slate-200 bg-cyan-50/40 font-black">LEADS</th>
-                <th colspan="3" class="py-1 px-2 text-center border-r border-slate-200 bg-emerald-50/40 font-black">REGISTRATIONS</th>
-                <th colspan="3" class="py-1 px-2 text-center border-r border-slate-200 bg-purple-50/40 font-black">USERS</th>
-                <th colspan="3" class="py-1 px-2 text-center bg-teal-50/40 font-black">PERFORMANCE</th>
-              </tr>
-              <tr class="text-[9px] text-slate-500 border-t border-slate-200">
-                <th class="py-1.5 px-2 font-bold"># Days</th>
-                <th class="py-1.5 px-2 font-bold">Budget (KPI)</th>
-                <th class="py-1.5 px-2 font-bold text-slate-900">Spent</th>
-                <th class="py-1.5 px-2 font-bold">RR</th>
-                <th class="py-1.5 px-2 font-bold border-r border-slate-200">Daily Budget</th>
-                <th class="py-1.5 px-2 font-bold">Imp. (KPI)</th>
-                <th class="py-1.5 px-2 font-bold text-slate-900">MTD</th>
-                <th class="py-1.5 px-2 font-bold">RR</th>
-                <th class="py-1.5 px-2 font-bold border-r border-slate-200">Meta Clicks</th>
-                <th class="py-1.5 px-2 font-bold">Product Views</th>
-                <th class="py-1.5 px-2 font-bold border-r border-slate-200">V2P</th>
-                <th class="py-1.5 px-2 font-bold">Clicks (KPI)</th>
-                <th class="py-1.5 px-2 font-bold text-slate-900">MTD</th>
-                <th class="py-1.5 px-2 font-bold">RR</th>
-                <th class="py-1.5 px-2 font-bold border-r border-slate-200">CTR</th>
-                <th class="py-1.5 px-2 font-bold border-r border-slate-200 text-cyan-700">MTD</th>
-                <th class="py-1.5 px-2 font-bold">Reg (KPI)</th>
-                <th class="py-1.5 px-2 font-bold text-blue-600">MTD</th>
-                <th class="py-1.5 px-2 font-bold border-r border-slate-200">RR</th>
-                <th class="py-1.5 px-2 font-bold">Users (KPI)</th>
-                <th class="py-1.5 px-2 font-bold">MTD</th>
-                <th class="py-1.5 px-2 font-bold border-r border-slate-200">RR</th>
-                <th class="py-1.5 px-2 font-bold">S2P</th>
-                <th class="py-1.5 px-2 font-bold">Revenue</th>
-                <th class="py-1.5 px-2 font-bold">ROI</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100 text-slate-700 bg-white font-mono text-[11px]">
-              <tr class="hover:bg-slate-50/70">
-                <td class="py-2.5 px-3 text-left font-bold text-slate-900 border-r border-slate-100">V1 Imperial Sweeps</td>
-                <td class="py-2 px-2">3</td><td class="py-2 px-2">$200</td><td class="py-2 px-2 font-bold text-slate-900">$24</td><td class="py-2 px-2 text-rose-500 font-bold">$186</td><td class="py-2 px-2 border-r border-slate-100">$8</td>
-                <td class="py-2 px-2">30,000</td><td class="py-2 px-2 font-bold text-slate-900">653</td><td class="py-2 px-2 text-rose-500 font-bold">5,061</td><td class="py-2 px-2 border-r border-slate-100">77</td>
-                <td class="py-2 px-2">77</td><td class="py-2 px-2 border-r border-slate-100">7</td>
-                <td class="py-2 px-2">600</td><td class="py-2 px-2 font-bold text-slate-900">7</td><td class="py-2 px-2 text-rose-500 font-bold">54</td><td class="py-2 px-2 border-r border-slate-100">1.1%</td>
-                <td class="py-2 px-2 font-bold text-cyan-700 border-r border-slate-100">7</td>
-                <td class="py-2 px-2">59</td><td class="py-2 px-2 font-bold text-blue-600">7</td><td class="py-2 px-2 text-rose-500 font-bold border-r border-slate-100">54</td>
-                <td class="py-2 px-2">5</td><td class="py-2 px-2">0</td><td class="py-2 px-2 text-rose-500 border-r border-slate-100">0</td>
-                <td class="py-2 px-2">0.0%</td><td class="py-2 px-2 text-slate-400">$0.00</td><td class="py-2 px-2 text-rose-500 font-bold">-100.0%</td>
-              </tr>
-              <tr class="hover:bg-slate-50/70">
-                <td class="py-2.5 px-3 text-left font-bold text-slate-900 border-r border-slate-100">SP SweepzKings</td>
-                <td class="py-2 px-2">3</td><td class="py-2 px-2">$163</td><td class="py-2 px-2 font-bold text-slate-900">$16</td><td class="py-2 px-2 text-rose-500 font-bold">$124</td><td class="py-2 px-2 border-r border-slate-100">$7</td>
-                <td class="py-2 px-2">25,000</td><td class="py-2 px-2 font-bold text-slate-900">1,318</td><td class="py-2 px-2 text-rose-500 font-bold">10,215</td><td class="py-2 px-2 border-r border-slate-100">41</td>
-                <td class="py-2 px-2">34</td><td class="py-2 px-2 border-r border-slate-100">64</td>
-                <td class="py-2 px-2">300</td><td class="py-2 px-2 font-bold text-slate-900">3</td><td class="py-2 px-2 text-rose-500 font-bold">23</td><td class="py-2 px-2 border-r border-slate-100">0.2%</td>
-                <td class="py-2 px-2 font-bold text-cyan-700 border-r border-slate-100">6</td>
-                <td class="py-2 px-2">25</td><td class="py-2 px-2 font-bold text-blue-600">1</td><td class="py-2 px-2 text-rose-500 font-bold border-r border-slate-100">8</td>
-                <td class="py-2 px-2">5</td><td class="py-2 px-2">0</td><td class="py-2 px-2 text-rose-500 border-r border-slate-100">0</td>
-                <td class="py-2 px-2">0.0%</td><td class="py-2 px-2 text-slate-400">$0.00</td><td class="py-2 px-2 text-rose-500 font-bold">-100.0%</td>
-              </tr>
-              <tr class="hover:bg-slate-50/70">
-                <td class="py-2.5 px-3 text-left font-bold text-slate-900 border-r border-slate-100">Retargeting</td>
-                <td class="py-2 px-2">3</td><td class="py-2 px-2">$92</td><td class="py-2 px-2 font-bold text-slate-900">$8</td><td class="py-2 px-2 text-rose-500 font-bold">$62</td><td class="py-2 px-2 border-r border-slate-100">$4</td>
-                <td class="py-2 px-2">1,000</td><td class="py-2 px-2 font-bold text-slate-900">519</td><td class="py-2 px-2 text-emerald-600 font-bold">4,022</td><td class="py-2 px-2 border-r border-slate-100">37</td>
-                <td class="py-2 px-2">34</td><td class="py-2 px-2 border-r border-slate-100">0</td>
-                <td class="py-2 px-2">100</td><td class="py-2 px-2 font-bold text-slate-900">3</td><td class="py-2 px-2 text-rose-500 font-bold">23</td><td class="py-2 px-2 border-r border-slate-100">0.6%</td>
-                <td class="py-2 px-2 font-bold text-cyan-700 border-r border-slate-100">3</td>
-                <td class="py-2 px-2">12</td><td class="py-2 px-2 font-bold text-blue-600">1</td><td class="py-2 px-2 text-rose-500 font-bold border-r border-slate-100">8</td>
-                <td class="py-2 px-2">2</td><td class="py-2 px-2">0</td><td class="py-2 px-2 text-rose-500 border-r border-slate-100">0</td>
-                <td class="py-2 px-2">0.0%</td><td class="py-2 px-2 text-slate-400">$0.00</td><td class="py-2 px-2 text-rose-500 font-bold">-100.0%</td>
-              </tr>
-              <tr class="hover:bg-slate-50/70">
-                <td class="py-2.5 px-3 text-left font-bold text-slate-900 border-r border-slate-100">ON MGM</td>
-                <td class="py-2 px-2">3</td><td class="py-2 px-2">$91</td><td class="py-2 px-2 font-bold text-slate-900">$4</td><td class="py-2 px-2 text-rose-500 font-bold">$31</td><td class="py-2 px-2 border-r border-slate-100">$4</td>
-                <td class="py-2 px-2">2,000</td><td class="py-2 px-2 font-bold text-slate-900">345</td><td class="py-2 px-2 text-emerald-600 font-bold">2,674</td><td class="py-2 px-2 border-r border-slate-100">12</td>
-                <td class="py-2 px-2">12</td><td class="py-2 px-2 border-r border-slate-100">19</td>
-                <td class="py-2 px-2">150</td><td class="py-2 px-2 text-slate-400">0</td><td class="py-2 px-2 text-rose-500">0</td><td class="py-2 px-2 border-r border-slate-100">0.0%</td>
-                <td class="py-2 px-2 text-slate-400 border-r border-slate-100">0</td>
-                <td class="py-2 px-2">10</td><td class="py-2 px-2 text-slate-400">0</td><td class="py-2 px-2 text-rose-500 border-r border-slate-100">0</td>
-                <td class="py-2 px-2">5</td><td class="py-2 px-2">0</td><td class="py-2 px-2 text-rose-500 border-r border-slate-100">0</td>
-                <td class="py-2 px-2">0.0%</td><td class="py-2 px-2 text-slate-400">$0.00</td><td class="py-2 px-2 text-rose-500 font-bold">-100.0%</td>
-              </tr>
-              <tr class="hover:bg-slate-50/70">
-                <td class="py-2.5 px-3 text-left font-bold text-slate-900 border-r border-slate-100">AB MGM</td>
-                <td class="py-2 px-2">3</td><td class="py-2 px-2">$91</td><td class="py-2 px-2 font-bold text-slate-900">$3</td><td class="py-2 px-2 text-rose-500 font-bold">$23</td><td class="py-2 px-2 border-r border-slate-100">$4</td>
-                <td class="py-2 px-2">2,000</td><td class="py-2 px-2 font-bold text-slate-900">168</td><td class="py-2 px-2 text-rose-500 font-bold">1,302</td><td class="py-2 px-2 border-r border-slate-100">7</td>
-                <td class="py-2 px-2">5</td><td class="py-2 px-2 border-r border-slate-100">33</td>
-                <td class="py-2 px-2">150</td><td class="py-2 px-2 text-slate-400">0</td><td class="py-2 px-2 text-rose-500">0</td><td class="py-2 px-2 border-r border-slate-100">0.0%</td>
-                <td class="py-2 px-2 text-slate-400 border-r border-slate-100">0</td>
-                <td class="py-2 px-2">10</td><td class="py-2 px-2 text-slate-400">0</td><td class="py-2 px-2 text-rose-500 border-r border-slate-100">0</td>
-                <td class="py-2 px-2">5</td><td class="py-2 px-2">0</td><td class="py-2 px-2 text-rose-500 border-r border-slate-100">0</td>
-                <td class="py-2 px-2">0.0%</td><td class="py-2 px-2 text-slate-400">$0.00</td><td class="py-2 px-2 text-rose-500 font-bold">-100.0%</td>
-              </tr>
-              <tr class="hover:bg-slate-50/70">
-                <td class="py-2.5 px-3 text-left font-bold text-slate-900 border-r border-slate-100">ON LC</td>
-                <td class="py-2 px-2">3</td><td class="py-2 px-2">$91</td><td class="py-2 px-2 font-bold text-slate-900">$3</td><td class="py-2 px-2 text-rose-500 font-bold">$23</td><td class="py-2 px-2 border-r border-slate-100">$4</td>
-                <td class="py-2 px-2">2,000</td><td class="py-2 px-2 font-bold text-slate-900">254</td><td class="py-2 px-2 text-rose-500 font-bold">1,969</td><td class="py-2 px-2 border-r border-slate-100">10</td>
-                <td class="py-2 px-2">9</td><td class="py-2 px-2 border-r border-slate-100">28</td>
-                <td class="py-2 px-2">150</td><td class="py-2 px-2 text-slate-400">0</td><td class="py-2 px-2 text-rose-500">0</td><td class="py-2 px-2 border-r border-slate-100">0.0%</td>
-                <td class="py-2 px-2 text-slate-400 border-r border-slate-100">0</td>
-                <td class="py-2 px-2">10</td><td class="py-2 px-2 text-slate-400">0</td><td class="py-2 px-2 text-rose-500 border-r border-slate-100">0</td>
-                <td class="py-2 px-2">5</td><td class="py-2 px-2">0</td><td class="py-2 px-2 text-rose-500 border-r border-slate-100">0</td>
-                <td class="py-2 px-2">0.0%</td><td class="py-2 px-2 text-slate-400">$0.00</td><td class="py-2 px-2 text-rose-500 font-bold">-100.0%</td>
-              </tr>
-              <tr class="hover:bg-slate-50/70">
-                <td class="py-2.5 px-3 text-left font-bold text-slate-900 border-r border-slate-100">SuperSlotz</td>
-                <td class="py-2 px-2">1</td><td class="py-2 px-2">$90</td><td class="py-2 px-2 text-slate-400">$0</td><td class="py-2 px-2 text-rose-500">$0</td><td class="py-2 px-2 border-r border-slate-100">$0</td>
-                <td class="py-2 px-2">2,000</td><td class="py-2 px-2 text-slate-400">0</td><td class="py-2 px-2 text-rose-500">0</td><td class="py-2 px-2 border-r border-slate-100">0</td>
-                <td class="py-2 px-2">0</td><td class="py-2 px-2 border-r border-slate-100">0</td>
-                <td class="py-2 px-2">100</td><td class="py-2 px-2 text-slate-400">0</td><td class="py-2 px-2 text-rose-500">0</td><td class="py-2 px-2 border-r border-slate-100">0.0%</td>
-                <td class="py-2 px-2 text-slate-400 border-r border-slate-100">0</td>
-                <td class="py-2 px-2">10</td><td class="py-2 px-2 text-slate-400">0</td><td class="py-2 px-2 text-rose-500 border-r border-slate-100">0</td>
-                <td class="py-2 px-2">5</td><td class="py-2 px-2">0</td><td class="py-2 px-2 text-rose-500 border-r border-slate-100">0</td>
-                <td class="py-2 px-2">0.0%</td><td class="py-2 px-2 text-slate-400">$0.00</td><td class="py-2 px-2 text-slate-400">0.0%</td>
-              </tr>
-            </tbody>
-            <tfoot class="border-t-2 border-slate-900 bg-slate-50 font-black text-slate-900 font-mono text-[11px]">
-              <tr>
-                <td class="py-2.5 px-3 text-left font-black border-r border-slate-200">TOTAL META</td>
-                <td class="py-2 px-2 text-center">-</td><td class="py-2 px-2">$818</td><td class="py-2 px-2 font-black">$58</td><td class="py-2 px-2 text-rose-500 font-black">$449</td><td class="py-2 px-2 border-r border-slate-200">$31</td>
-                <td class="py-2 px-2">64,000</td><td class="py-2 px-2 font-black">3,257</td><td class="py-2 px-2 text-rose-500 font-black">25,243</td><td class="py-2 px-2 border-r border-slate-200 font-black">184</td>
-                <td class="py-2 px-2 font-black">171</td><td class="py-2 px-2 border-r border-slate-200 font-black">151</td>
-                <td class="py-2 px-2">1,550</td><td class="py-2 px-2 font-black">13</td><td class="py-2 px-2 text-rose-500 font-black">100</td><td class="py-2 px-2 border-r border-slate-200 font-black">0.4%</td>
-                <td class="py-2 px-2 font-black text-cyan-700 border-r border-slate-200">16</td>
-                <td class="py-2 px-2">136</td><td class="py-2 px-2 font-black text-blue-600">9</td><td class="py-2 px-2 text-rose-500 font-black border-r border-slate-200">70</td>
-                <td class="py-2 px-2">32</td><td class="py-2 px-2 font-black">0</td><td class="py-2 px-2 text-rose-500 font-black border-r border-slate-200">0</td>
-                <td class="py-2 px-2 font-black">0.0%</td><td class="py-2 px-2 font-black text-emerald-600">$0.00</td><td class="py-2 px-2 text-rose-500 font-black">-100.0%</td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-      </div>
-
-      <!-- 2. INSTAGRAM ADS TABLE -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-        <div class="p-4 bg-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-100">
-          <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white flex items-center justify-center text-sm shadow-sm">
-              <i class="fa-brands fa-instagram"></i>
-            </div>
-            <h3 class="text-base font-extrabold text-slate-900 tracking-tight">Instagram Ads</h3>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-lg text-xs font-bold border border-slate-200">Budget: $262.00</span>
-            <span class="px-3 py-1 bg-rose-50 text-rose-700 rounded-lg text-xs font-extrabold border border-rose-200">Spent: $24.00</span>
-          </div>
-        </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs text-right border-collapse">
-            <thead class="bg-[#f8fafc] text-slate-700 text-[10px] uppercase font-bold border-b border-slate-200">
-              <tr>
-                <th rowspan="2" class="py-2.5 px-3 text-left font-black border-r border-slate-200">Campaign (Brand)</th>
-                <th colspan="5" class="py-1 px-2 text-center border-r border-slate-200 bg-slate-100/60 font-black">BUDGET</th>
-                <th colspan="4" class="py-1 px-2 text-center border-r border-slate-200 bg-blue-50/40 font-black">META VIEWS</th>
-                <th colspan="2" class="py-1 px-2 text-center border-r border-slate-200 bg-amber-50/40 font-black">PRODUCT VIEWS</th>
-                <th colspan="4" class="py-1 px-2 text-center border-r border-slate-200 bg-indigo-50/40 font-black">PRODUCT CLICKS</th>
-                <th class="py-1 px-2 text-center border-r border-slate-200 bg-cyan-50/40 font-black">LEADS</th>
-                <th colspan="3" class="py-1 px-2 text-center border-r border-slate-200 bg-emerald-50/40 font-black">REGISTRATIONS</th>
-                <th colspan="3" class="py-1 px-2 text-center border-r border-slate-200 bg-purple-50/40 font-black">USERS</th>
-                <th colspan="3" class="py-1 px-2 text-center bg-teal-50/40 font-black">PERFORMANCE</th>
-              </tr>
-              <tr class="text-[9px] text-slate-500 border-t border-slate-200">
-                <th class="py-1.5 px-2 font-bold"># Days</th>
-                <th class="py-1.5 px-2 font-bold">Budget (KPI)</th>
-                <th class="py-1.5 px-2 font-bold text-slate-900">Spent</th>
-                <th class="py-1.5 px-2 font-bold">RR</th>
-                <th class="py-1.5 px-2 font-bold border-r border-slate-200">Daily Budget</th>
-                <th class="py-1.5 px-2 font-bold">Imp. (KPI)</th>
-                <th class="py-1.5 px-2 font-bold text-slate-900">MTD</th>
-                <th class="py-1.5 px-2 font-bold">RR</th>
-                <th class="py-1.5 px-2 font-bold border-r border-slate-200">Meta Clicks</th>
-                <th class="py-1.5 px-2 font-bold">Product Views</th>
-                <th class="py-1.5 px-2 font-bold border-r border-slate-200">V2P</th>
-                <th class="py-1.5 px-2 font-bold">Clicks (KPI)</th>
-                <th class="py-1.5 px-2 font-bold text-slate-900">MTD</th>
-                <th class="py-1.5 px-2 font-bold">RR</th>
-                <th class="py-1.5 px-2 font-bold border-r border-slate-200">CTR</th>
-                <th class="py-1.5 px-2 font-bold border-r border-slate-200 text-cyan-700">MTD</th>
-                <th class="py-1.5 px-2 font-bold">Reg (KPI)</th>
-                <th class="py-1.5 px-2 font-bold text-blue-600">MTD</th>
-                <th class="py-1.5 px-2 font-bold border-r border-slate-200">RR</th>
-                <th class="py-1.5 px-2 font-bold">Users (KPI)</th>
-                <th class="py-1.5 px-2 font-bold">MTD</th>
-                <th class="py-1.5 px-2 font-bold border-r border-slate-200">RR</th>
-                <th class="py-1.5 px-2 font-bold">S2P</th>
-                <th class="py-1.5 px-2 font-bold">Revenue</th>
-                <th class="py-1.5 px-2 font-bold">ROI</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100 text-slate-700 bg-white font-mono text-[11px]">
-              <tr class="hover:bg-slate-50/70">
-                <td class="py-2.5 px-3 text-left font-bold text-slate-900 border-r border-slate-100">C3 Imperial Sweeps</td>
-                <td class="py-2 px-2">3</td><td class="py-2 px-2">$172</td><td class="py-2 px-2 font-bold text-slate-900">$24</td><td class="py-2 px-2 text-emerald-600 font-bold">$186</td><td class="py-2 px-2 border-r border-slate-100">$7</td>
-                <td class="py-2 px-2">25,000</td><td class="py-2 px-2 font-bold text-slate-900">558</td><td class="py-2 px-2 text-rose-500 font-bold">4,325</td><td class="py-2 px-2 border-r border-slate-100">110</td>
-                <td class="py-2 px-2">110</td><td class="py-2 px-2 border-r border-slate-100">5</td>
-                <td class="py-2 px-2">600</td><td class="py-2 px-2 font-bold text-slate-900">16</td><td class="py-2 px-2 text-rose-500 font-bold">124</td><td class="py-2 px-2 border-r border-slate-100">2.9%</td>
-                <td class="py-2 px-2 font-bold text-cyan-700 border-r border-slate-100">18</td>
-                <td class="py-2 px-2">40</td><td class="py-2 px-2 font-bold text-blue-600">16</td><td class="py-2 px-2 text-emerald-600 font-bold border-r border-slate-100">124</td>
-                <td class="py-2 px-2">5</td><td class="py-2 px-2">0</td><td class="py-2 px-2 text-rose-500 border-r border-slate-100">0</td>
-                <td class="py-2 px-2">0.0%</td><td class="py-2 px-2 text-slate-400">$0.00</td><td class="py-2 px-2 text-rose-500 font-bold">-100.0%</td>
-              </tr>
-              <tr class="hover:bg-slate-50/70">
-                <td class="py-2.5 px-3 text-left font-bold text-slate-900 border-r border-slate-100">SuperSlotz</td>
-                <td class="py-2 px-2">1</td><td class="py-2 px-2">$90</td><td class="py-2 px-2 text-slate-400">$0</td><td class="py-2 px-2 text-rose-500">$0</td><td class="py-2 px-2 border-r border-slate-100">$0</td>
-                <td class="py-2 px-2">2,000</td><td class="py-2 px-2 text-slate-400">0</td><td class="py-2 px-2 text-rose-500">0</td><td class="py-2 px-2 border-r border-slate-100">0</td>
-                <td class="py-2 px-2">0</td><td class="py-2 px-2 border-r border-slate-100">0</td>
-                <td class="py-2 px-2">100</td><td class="py-2 px-2 text-slate-400">0</td><td class="py-2 px-2 text-rose-500">0</td><td class="py-2 px-2 border-r border-slate-100">0.0%</td>
-                <td class="py-2 px-2 text-slate-400 border-r border-slate-100">0</td>
-                <td class="py-2 px-2">10</td><td class="py-2 px-2 text-slate-400">0</td><td class="py-2 px-2 text-rose-500 border-r border-slate-100">0</td>
-                <td class="py-2 px-2">5</td><td class="py-2 px-2">0</td><td class="py-2 px-2 text-rose-500 border-r border-slate-100">0</td>
-                <td class="py-2 px-2">0.0%</td><td class="py-2 px-2 text-slate-400">$0.00</td><td class="py-2 px-2 text-slate-400">0.0%</td>
-              </tr>
-            </tbody>
-            <tfoot class="border-t-2 border-slate-900 bg-slate-50 font-black text-slate-900 font-mono text-[11px]">
-              <tr>
-                <td class="py-2.5 px-3 text-left font-black border-r border-slate-200">TOTAL INSTAGRAM</td>
-                <td class="py-2 px-2 text-center">-</td><td class="py-2 px-2">$262</td><td class="py-2 px-2 font-black">$24</td><td class="py-2 px-2 text-emerald-600 font-black">$186</td><td class="py-2 px-2 border-r border-slate-200">$7</td>
-                <td class="py-2 px-2">27,000</td><td class="py-2 px-2 font-black">558</td><td class="py-2 px-2 text-rose-500 font-black">4,325</td><td class="py-2 px-2 border-r border-slate-200 font-black">110</td>
-                <td class="py-2 px-2 font-black">110</td><td class="py-2 px-2 border-r border-slate-200 font-black">5</td>
-                <td class="py-2 px-2">700</td><td class="py-2 px-2 font-black">16</td><td class="py-2 px-2 text-rose-500 font-black">124</td><td class="py-2 px-2 border-r border-slate-200 font-black">2.9%</td>
-                <td class="py-2 px-2 font-black text-cyan-700 border-r border-slate-200">18</td>
-                <td class="py-2 px-2">50</td><td class="py-2 px-2 font-black text-blue-600">16</td><td class="py-2 px-2 text-emerald-600 font-black border-r border-slate-200">124</td>
-                <td class="py-2 px-2">10</td><td class="py-2 px-2 font-black">0</td><td class="py-2 px-2 text-rose-500 font-black border-r border-slate-200">0</td>
-                <td class="py-2 px-2 font-black">0.0%</td><td class="py-2 px-2 font-black text-emerald-600">$0.00</td><td class="py-2 px-2 text-rose-500 font-black">-100.0%</td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-      </div>
-
-    </div>
-
-
-    <!-- ======================================================== -->
-    <!-- SECTION 5: ADVERTISERS REPORT                            -->
-    <!-- ======================================================== -->
-
-    <!-- TOP HEADER -->
-    <header class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 mt-8 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Advertisers report</h2>
-        <span class="bg-slate-800 text-white text-xs font-bold px-3 py-1 rounded-full">December 01 - 04</span>
-      </div>
-      <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-        <i class="fa-solid fa-arrow-up-right-from-square mr-1.5 text-emerald-600"></i> Direct Report Access
-      </span>
-    </header>
-
-    <!-- INFORMATION / REDIRECT CARD -->
-    <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="flex items-start gap-4">
-        <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl flex-shrink-0 border border-indigo-100 shadow-sm">
-          <i class="fa-solid fa-database"></i>
-        </div>
-        <div class="space-y-1.5">
-          <h3 class="text-base font-bold text-slate-900">Direct Advertisers Report Link</h3>
-          <p class="text-sm text-slate-600 leading-relaxed max-w-2xl">
-            Due to the extensive volume of data, we have provided a direct link to explore the full interactive report:
-          </p>
-          <a href="https://wisekapital.github.io/Management_and_Advertiser_report/" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-blue-600 hover:text-blue-800 underline break-all inline-block">
-            https://wisekapital.github.io/Management_and_Advertiser_report/
-          </a>
-        </div>
-      </div>
-      <div class="flex-shrink-0 w-full md:w-auto">
-        <a href="https://wisekapital.github.io/Management_and_Advertiser_report/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 w-full md:w-auto px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-sm transition duration-150 ease-in-out">
-          <span>Open Full Report</span>
-          <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
-        </a>
-      </div>
-    </div>
-
   </div>
 
-  <!-- SCRIPTS: CHART.JS & LUCIDE -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      if (window.lucide) {
-        lucide.createIcons();
-      }
+  <!-- SECTION 2: MMR MEDIA MANAGEMENT REPORT -->
+  <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-3 mt-8">
+    <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">MMR Media Management Report</h2>
+    <span class="bg-slate-800 text-white text-xs font-bold px-3 py-1 rounded-full">December 01 - 11</span>
+  </div>
+  <div id="mmrKpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+  <div id="mmrBreakdowns" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+      <div><div class="flex items-center justify-between mb-1"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-blue-50 text-blue-700 border border-blue-200 uppercase">SIGNUPS SHARE</span><div class="flex gap-3 text-xs text-slate-500"><span>TOTAL <strong class="text-slate-900">129</strong></span><span>KPI <strong class="text-slate-900">1,000</strong></span></div></div><h3 class="text-sm font-bold text-slate-900">Signups Distribution by Media Partner</h3></div>
+      <div class="relative h-64 w-full flex items-center justify-center my-3"><canvas id="cplLeadShareChart"></canvas><div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none"><span class="text-3xl font-black text-slate-900">129</span><span class="text-[10px] font-extrabold text-slate-400 uppercase">TOTAL SIGNUPS</span></div></div>
+      <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-50 text-xs font-bold text-slate-900">
+        <div class="bg-slate-50/70 border border-slate-100 rounded-xl p-2 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#1e60f2]"></span><span class="truncate">CSH: 64 (49.6%)</span></div>
+        <div class="bg-slate-50/70 border border-slate-100 rounded-xl p-2 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#a855f7]"></span><span class="truncate">WIZ: 26 (20.2%)</span></div>
+        <div class="bg-slate-50/70 border border-slate-100 rounded-xl p-2 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#00e676]"></span><span class="truncate">Otros: 39 (30.2%)</span></div>
+      </div>
+    </div>
+    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+      <div><div class="flex items-center justify-between mb-1"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 uppercase">REVENUE SHARE</span><div class="flex gap-3 text-xs text-slate-500"><span>TOTAL <strong class="text-slate-900">$910</strong></span><span>KPI <strong class="text-slate-900">$16.5k</strong></span></div></div><h3 class="text-sm font-bold text-slate-900">Revenue Distribution by Media Partner</h3></div>
+      <div class="relative h-64 w-full flex items-center justify-center my-3"><canvas id="cprPerformanceChart"></canvas><div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none"><span class="text-3xl font-black text-slate-900">$910</span><span class="text-[10px] font-extrabold text-slate-400 uppercase">TOTAL REVENUE</span></div></div>
+      <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-50 text-xs font-bold text-slate-900">
+        <div class="bg-slate-50/70 border border-slate-100 rounded-xl p-2 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#00e676]"></span><span class="truncate">CSH: $340 (37.4%)</span></div>
+        <div class="bg-slate-50/70 border border-slate-100 rounded-xl p-2 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#1e60f2]"></span><span class="truncate">WIZ: $300 (33.0%)</span></div>
+        <div class="bg-slate-50/70 border border-slate-100 rounded-xl p-2 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#a855f7]"></span><span class="truncate">Otros: $270 (29.7%)</span></div>
+      </div>
+    </div>
+  </div>
+  <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+    <div class="px-6 py-4 flex items-center justify-between border-b border-slate-100">
+      <div class="flex items-center gap-2.5"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-purple-50 text-purple-700 border border-purple-200 uppercase">CPA</span><h3 class="text-sm font-extrabold text-slate-900">CPA Performance by Media Partner</h3></div>
+      <span class="text-xs font-bold text-slate-500">15 Media Partners</span>
+    </div>
+    <div class="overflow-x-auto"><table class="w-full text-xs text-center border-collapse">
+      <thead class="bg-[#f8fafc] text-slate-700 text-[10px] uppercase font-bold border-b border-slate-200">
+        <tr><th rowspan="2" class="py-2.5 px-4 text-left font-black border-r border-slate-200">Media Partner</th><th colspan="3" class="py-1.5 px-2 border-r border-slate-200 bg-sky-50/70 font-black">Budget</th><th rowspan="2" class="py-2.5 px-3 font-black border-r border-slate-200">Registrations</th><th colspan="3" class="py-1.5 px-2 border-r border-slate-200 bg-purple-50/70 font-black">CPA</th><th colspan="3" class="py-1.5 px-2 border-r border-slate-200 bg-emerald-50/70 font-black">Performance</th><th rowspan="2" class="py-2.5 px-4 bg-teal-50/50 font-black">Status</th></tr>
+        <tr class="text-[10px] text-slate-500 border-t border-slate-200"><th class="py-1.5 px-2 bg-sky-50/40">KPI</th><th class="py-1.5 px-2 bg-sky-50/40 text-slate-900">MTD</th><th class="py-1.5 px-2 bg-sky-50/40 border-r border-slate-200">RR</th><th class="py-1.5 px-2 bg-purple-50/40">KPI</th><th class="py-1.5 px-2 bg-purple-50/40 text-slate-900">MTD</th><th class="py-1.5 px-2 bg-purple-50/40 border-r border-slate-200">RR</th><th class="py-1.5 px-2 bg-emerald-50/40">S2P</th><th class="py-1.5 px-2 bg-emerald-50/40">Revenue</th><th class="py-1.5 px-2 bg-emerald-50/40 border-r border-slate-200">ROI</th></tr>
+      </thead>
+      <tbody id="cpaBody" class="divide-y divide-slate-100 text-slate-700 font-semibold"></tbody>
+      <tfoot class="border-t-2 border-slate-300 bg-slate-50 font-black text-slate-900">
+        <tr><td class="py-3 px-4 text-left border-r border-slate-200">Grand total</td><td class="py-2 px-2">$5,157</td><td class="py-2 px-2">$390</td><td class="py-2 px-2 text-rose-500 border-r border-slate-200">$390</td><td class="py-2 px-3 border-r border-slate-200">123</td><td class="py-2 px-2">250</td><td class="py-2 px-2">6</td><td class="py-2 px-2 text-rose-500 border-r border-slate-200">18</td><td class="py-2 px-2 text-purple-600">4.9%</td><td class="py-2 px-2">$910</td><td class="py-2 px-2 border-r border-slate-200">1:2.3</td><td class="py-2 px-3 text-[11px] font-bold text-slate-500">15 MEDIA</td></tr>
+      </tfoot>
+    </table></div>
+  </section>
 
-      // SECTION 1: WEEKLY ANALYTICS SHARES (DOUGHNUTS)
-      const shareChannels = ['Media (MMR)', 'Email', 'Social'];
-      const shareColors = ['#10b981', '#2563eb', '#a855f7'];
+  <!-- SECTION 3: EMAIL REPORT -->
+  <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 mt-8">
+    <div class="flex items-center gap-3"><h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Email report</h2><span class="bg-slate-800 text-white text-xs font-bold px-3 py-1 rounded-full">December 01 - 11</span></div>
+    <span class="bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200 font-mono text-xs font-semibold text-slate-500">2026-12-01 – 2026-12-11</span>
+  </div>
+  <div id="emailKpis" class="grid grid-cols-2 sm:grid-cols-5 xl:grid-cols-10 gap-3"></div>
+  <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+    <div class="px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-100">
+      <div class="flex items-center gap-3 flex-wrap"><h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">EMAIL PERFORMANCE BY ESP</h3><span class="text-[11px] font-bold text-rose-600">Daily update 11:30 AM, Cancun, Mexico (Yesterday Data)</span><span class="bg-slate-800 text-white text-[10px] font-bold px-2 py-0.5 rounded">Show All</span></div>
+      <div class="text-xs font-semibold text-slate-500">Period: 2026-12-01 to 2026-12-11 • <span class="text-amber-600 font-bold">CSVs: 9 of 11 days</span></div>
+    </div>
+    <div class="overflow-x-auto"><table class="w-full text-xs text-right">
+      <thead class="bg-[#455841] text-white text-[11px] uppercase tracking-wider font-bold">
+        <tr><th class="py-3 px-4 text-left">ESP ▲</th><th class="py-3 px-4 text-center">DOMAINS</th><th class="py-3 px-4">VOLUME</th><th class="py-3 px-4">Delivered</th><th class="py-3 px-4">Soft Bounce</th><th class="py-3 px-4">Hard Bounce</th><th class="py-3 px-4">Opened</th><th class="py-3 px-4">Clicks</th><th class="py-3 px-4">SIGNUPS</th><th class="py-3 px-4">PLAYERS</th></tr>
+      </thead>
+      <tbody id="espBody" class="divide-y divide-slate-100 text-slate-700 font-semibold"></tbody>
+      <tfoot class="border-t-2 border-slate-300 bg-slate-50 font-black text-slate-900 font-mono">
+        <tr><td class="py-3 px-4 text-left font-sans">Grand total</td><td class="py-3 px-4 text-center font-sans text-xs font-bold text-slate-600">72 <span class="text-[10px] text-slate-400">(36 uniq.)</span></td><td class="py-3 px-4">134,285</td><td class="py-3 px-4">134,057</td><td class="py-3 px-4 text-amber-600">216</td><td class="py-3 px-4 text-rose-600">12</td><td class="py-3 px-4 text-[#00b074]">16,347</td><td class="py-3 px-4 text-[#1e60f2]">601</td><td class="py-3 px-4 text-amber-600">57</td><td class="py-3 px-4 text-indigo-600">5</td></tr>
+      </tfoot>
+    </table></div>
+  </section>
 
-      const getDoughnutOptions = (isCurrency = false) => ({
-        responsive: true,
-        maintainAspectRatio: false,
-        cutout: '68%',
+  <!-- SECTION 4: SOCIAL REPORT -->
+  <header class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 mt-8 flex items-center justify-between">
+    <div class="flex items-center gap-3"><h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Social report</h2><span class="bg-slate-800 text-white text-xs font-bold px-3 py-1 rounded-full">December 01 - 11</span></div>
+    <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200"><i class="fa-solid fa-chart-line mr-1.5 text-indigo-600"></i> Full Ads Breakdown</span>
+  </header>
+  <div id="socialKpis" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3"></div>
+  <div id="socialTables" class="space-y-6"></div>
+
+  <!-- SECTION 5: ADVERTISERS REPORT -->
+  <header class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 mt-8 flex items-center justify-between">
+    <div class="flex items-center gap-3"><h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Advertisers report</h2><span class="bg-slate-800 text-white text-xs font-bold px-3 py-1 rounded-full">December 01 - 11</span></div>
+    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"><i class="fa-solid fa-arrow-up-right-from-square mr-1.5 text-emerald-600"></i> Direct Report Access</span>
+  </header>
+  <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="flex items-start gap-4">
+      <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl flex-shrink-0 border border-indigo-100 shadow-sm"><i class="fa-solid fa-database"></i></div>
+      <div class="space-y-1.5">
+        <h3 class="text-base font-bold text-slate-900">Direct Advertisers Report Link</h3>
+        <p class="text-sm text-slate-600 max-w-2xl">Due to the extensive volume of data, we have provided a direct link to explore the full interactive report:</p>
+        <a href="https://wisekapital.github.io/Management_and_Advertiser_report/" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-blue-600 hover:text-blue-800 underline break-all inline-block">https://wisekapital.github.io/Management_and_Advertiser_report/</a>
+      </div>
+    </div>
+    <a href="https://wisekapital.github.io/Management_and_Advertiser_report/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 w-full md:w-auto px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-sm transition"><span>Open Full Report</span><i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i></a>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const kpi5 = (el, items) => {
+    document.getElementById(el).innerHTML = items.map(([t, ic, bg, val, sub, kpi, rr, rrc]) => `
+      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+        <div class="flex justify-between items-start"><span class="text-xs font-bold uppercase tracking-wider text-slate-400">${t}</span><div class="w-7 h-7 rounded-lg ${bg} flex items-center justify-center text-xs"><i class="${ic}"></i></div></div>
+        <div class="my-3 flex items-baseline gap-1.5"><span class="text-3xl font-black text-slate-900 tracking-tight">${val}</span><span class="text-xs font-bold text-slate-400">${sub}</span></div>
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-bold text-slate-600">KPI <span class="font-extrabold text-slate-800 ml-0.5">${kpi}</span></span>
+          <span class="px-2 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-bold text-slate-600">RR <span class="font-extrabold ${rrc} ml-0.5">${rr}</span></span>
+        </div>
+      </div>`).join('');
+  };
+
+  kpi5('weeklyKpis', [
+    ['BUDGET','fa-solid fa-folder','bg-amber-50 text-amber-500','$966','MTD','7.9k','2,722','text-[#00b074]'],
+    ['SIGNUPS','fa-solid fa-check','bg-blue-50 text-blue-500','278','MTD','1,674','783','text-[#e11d48]'],
+    ['USERS','fa-regular fa-user','bg-purple-50 text-purple-500','12','MTD','335','34','text-[#e11d48]'],
+    ['REVENUE','fa-solid fa-dollar-sign','bg-emerald-50 text-emerald-500','$1,562','MTD','26.1k','4,402','text-[#e11d48]'],
+    ['PROFIT','fa-solid fa-sack-dollar','bg-teal-50 text-teal-600','$596','MTD','18.2k','1,680','text-[#e11d48]']
+  ]);
+
+  kpi5('mmrKpis', [
+    ['BUDGET','fa-solid fa-folder','bg-amber-50 text-amber-500','$411','TOTAL','$5,500','$411','text-[#00b074]'],
+    ['SIGNUPS','fa-solid fa-check','bg-blue-50 text-blue-500','129','TOTAL','1,000','365','text-[#e11d48]'],
+    ['USERS','fa-regular fa-user','bg-purple-50 text-purple-500','6','TOTAL','250','18','text-[#e11d48]'],
+    ['REVENUE','fa-solid fa-dollar-sign','bg-emerald-50 text-emerald-500','$910','TOTAL','$16,500','$910','text-[#e11d48]'],
+    ['PROFIT','fa-solid fa-sack-dollar','bg-teal-50 text-teal-600','$499','TOTAL','$11,000','$499','text-[#e11d48]']
+  ]);
+
+  const bdowns = [
+    ['BUDGET','bg-[#fffbeb] text-[#b45309]','bg-amber-500',240,1,[['TRA','$240',240],['WIZ','$150',150],['SPI','$21',21]]],
+    ['SIGNUPS','bg-[#eff6ff] text-[#1d4ed8]','bg-[#1e60f2]',64,1,[['CSH',64,64],['WIZ',26,26],['VENE',9,9],['SIGB',8,8],['SPI',6,6],['ADM',4,4],['FZY',2,2],['CHA',2,2],['CBO',2,2],['LUM',1,1],['WDG',1,1],['EMO',1,1],['BBA',1,1],['REP',1,1],['MOD',1,1]]],
+    ['USERS','bg-[#faf5ff] text-[#7e22ce]','bg-[#a855f7]',2,0,[['CSH',2,2],['WIZ',2,2],['SIGB',1,1],['FZY',1,1]]],
+    ['REVENUE','bg-[#f0fdf4] text-[#15803d]','bg-[#00e676]',340,0,[['CSH','$340',340],['WIZ','$300',300],['FZY','$150',150],['SIGB','$120',120]]],
+    ['PROFIT','bg-[#f0fdfa] text-[#0f766e]','bg-[#0d9488]',340,1,[['CSH','$340',340],['WIZ','$150',150],['FZY','$150',150],['SIGB','$120',120],['SPI','-$21',-21],['TRA','-$240',-240]]]
+  ];
+  document.getElementById('mmrBreakdowns').innerHTML = bdowns.map(([title, hc, bc, max, scr, rows]) => `
+    <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex flex-col min-h-[310px]">
+      <div class="${hc} font-extrabold text-[11px] uppercase tracking-wider py-1 rounded-md text-center mb-4">${title}</div>
+      <div class="space-y-2.5 flex-1 ${scr?'overflow-y-auto pr-1.5 custom-scrollbar max-h-[235px]':''}">
+        ${rows.map(([n,lbl,v]) => `<div><div class="flex justify-between text-xs font-extrabold ${v<0?'text-red-500':'text-slate-800'} mb-0.5"><span>${n}</span><span>${lbl}</span></div><div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"><div class="${v<0?'bg-red-500':bc} h-full rounded-full" style="width:${(Math.abs(v)/max*100).toFixed(1)}%"></div></div></div>`).join('')}
+      </div>
+    </div>`).join('');
+
+  const cpaRows = [
+    ['CSH','$344','$0','$0',64,17,2,6,'3.1%','$340','—','w'], ['WIZ','$344','$150','$150',26,17,2,6,'7.7%','$300','1:2.0','w'],
+    ['SIGB','$344','$0','$0',8,17,1,3,'12.5%','$120','—','w'], ['FZY','$344','$0','$0',2,17,1,3,'50.0%','$150','—','w'],
+    ['VENE','$344','$0','$0',9,17,0,0,'0.0%','$0','—','p'], ['ADM','$344','$0','$0',4,17,0,0,'0.0%','$0','—','n'],
+    ['CHA','$344','$0','$0',2,17,0,0,'0.0%','$0','—','n'], ['CBO','$344','$0','$0',2,17,0,0,'0.0%','$0','—','n'],
+    ['LUM','$344','$0','$0',1,17,0,0,'0.0%','$0','—','n'], ['WDG','$344','$0','$0',1,17,0,0,'0.0%','$0','—','n'],
+    ['EMO','$344','$0','$0',1,16,0,0,'0.0%','$0','—','n'], ['BBA','$344','$0','$0',1,16,0,0,'0.0%','$0','—','n'],
+    ['REP','$343','$0','$0',1,16,0,0,'0.0%','$0','—','n'], ['MOD','$343','$0','$0',1,16,0,0,'0.0%','$0','—','n'],
+    ['TRA','$343','$240','$240',0,16,0,0,'0.0%','$0','—','x']
+  ];
+  const stMap = {
+    w:'bg-emerald-50 text-emerald-700 border-emerald-200">● Working Well',
+    p:'bg-amber-50 text-amber-700 border-amber-200">● Potential',
+    n:'bg-slate-100 text-slate-600 border-slate-200">● Neutral',
+    x:'bg-rose-50 text-rose-700 border-rose-200">● Not Working Well'
+  };
+  document.getElementById('cpaBody').innerHTML = cpaRows.map(r => `<tr class="hover:bg-slate-50/70">
+    <td class="py-2.5 px-4 text-left font-extrabold text-slate-900 border-r border-slate-100">${r[0]}</td>
+    <td class="py-2 px-2">${r[1]}</td><td class="py-2 px-2 font-bold text-slate-900">${r[2]}</td><td class="py-2 px-2 text-rose-500 font-bold border-r border-slate-100">${r[3]}</td>
+    <td class="py-2 px-3 font-extrabold text-slate-900 border-r border-slate-100">${r[4]}</td><td class="py-2 px-2">${r[5]}</td><td class="py-2 px-2 font-bold text-slate-900">${r[6]}</td><td class="py-2 px-2 text-rose-500 font-bold border-r border-slate-100">${r[7]}</td>
+    <td class="py-2 px-2 text-purple-600 font-bold">${r[8]}</td><td class="py-2 px-2 font-extrabold text-slate-900">${r[9]}</td><td class="py-2 px-2 font-bold border-r border-slate-100">${r[10]}</td>
+    <td class="py-2 px-3"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${stMap[r[11]]}</span></td>
+  </tr>`).join('');
+
+  const eKpis = [
+    ['DELIVERED','134,057','text-slate-900','<span class="text-slate-400">Filtered sent</span>'],
+    ['OPEN','16,347','text-[#00b074]','<span class="text-[#00b074] font-bold">12.19% Open Rate</span>'],
+    ['CLICK','601','text-[#1e60f2]','<span class="text-[#1e60f2] font-bold">0.45% Click Rate <span class="text-slate-400 ml-1">RR: 1,694</span></span>'],
+    ['BOUNCED','228','text-[#e11d48]','<span class="text-slate-400">0.17% bounce</span>'],
+    ['UNSUB / BLOCK','5','text-purple-600','<span class="text-slate-400">Total opt-outs</span>'],
+    ['REGISTRATION','57','text-amber-600','KPI: 450 • <span class="text-[#e11d48]">RR: 161</span>'],
+    ['USERS','5','text-indigo-600','KPI: 40 • <span class="text-[#e11d48]">RR: 14</span>'],
+    ['REVENUE','$502','text-[#00b074]','KPI: $4.4k • <span class="text-[#e11d48]">RR: $1.4k</span>'],
+    ['BUDGET','$331','text-slate-900','KPI: $0.9k • <span class="text-[#00b074]">RR: $0.9k</span>'],
+    ['PROFIT','$171','text-[#00b074]','KPI: $3.5k • <span class="text-[#e11d48]">RR: $0.5k</span>']
+  ];
+  document.getElementById('emailKpis').innerHTML = eKpis.map(([t,v,c,s]) => `
+    <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+      <span class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">${t}</span>
+      <span class="text-xl sm:text-2xl font-black ${c} tracking-tight my-1">${v}</span>
+      <div class="text-[10px] font-bold text-slate-600 truncate">${s}</div>
+    </div>`).join('');
+
+  const espRows = [
+    ['MLJ (Mailjet) IP 1',16,'4,214','4,212',1,1,'1,447',34,4,0],
+    ['MLJ (Mailjet) IP 2',15,'3,598','3,597',1,0,'962',19,2,0],
+    ['MLJ (Mailjet) IP 3 / SH',7,'3,198','3,196',2,0,'645',25,1,0],
+    ['SEG (Sendgrid) IP 1',18,'61,690','61,585',98,7,'7,914',237,31,5],
+    ['SEG (Sendgrid) IP 2 / SH',16,'61,585','61,467',114,4,'5,379',286,19,0]
+  ];
+  document.getElementById('espBody').innerHTML = espRows.map(r => `<tr class="hover:bg-slate-50/70">
+    <td class="py-3 px-4 text-left font-extrabold text-slate-900">${r[0]}</td>
+    <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 bg-slate-100 rounded text-slate-700 font-bold text-[11px]">${r[1]}</span></td>
+    <td class="py-3 px-4 text-slate-900 font-mono">${r[2]}</td><td class="py-3 px-4 text-slate-900 font-mono">${r[3]}</td>
+    <td class="py-3 px-4 text-amber-600 font-mono">${r[4]}</td><td class="py-3 px-4 ${r[5]?'text-[#e11d48]':'text-slate-400'} font-mono">${r[5]}</td>
+    <td class="py-3 px-4 text-[#00b074] font-extrabold font-mono">${r[6]}</td><td class="py-3 px-4 text-[#1e60f2] font-extrabold font-mono">${r[7]}</td>
+    <td class="py-3 px-4 text-amber-600 font-mono">${r[8]}</td><td class="py-3 px-4 ${r[9]?'text-indigo-600':'text-slate-400'} font-mono">${r[9]}</td>
+  </tr>`).join('');
+
+  const sKpis = [
+    ['BUDGET','fa-solid fa-wallet','bg-indigo-50 text-indigo-600','$224','text-slate-900','KPI: $1500','RR: $630',0],
+    ['META CLICKS','fa-solid fa-arrow-pointer','bg-blue-50 text-blue-600','1,077','text-slate-900','','Ad link clicks',2],
+    ['PRODUCT CLICKS','fa-solid fa-bullseye','bg-sky-50 text-sky-600','205','text-slate-900','KPI: 2,450','RR: 577',0],
+    ['SIGNUPS','fa-solid fa-user-plus','bg-amber-50 text-amber-600','92','text-slate-900','KPI: 224','RR: 259',1],
+    ['USERS (FTD)','fa-regular fa-circle-check','bg-purple-50 text-purple-600','1','text-slate-900','KPI: 45','RR: 3',0],
+    ['REVENUE','fa-solid fa-dollar-sign','bg-emerald-50 text-emerald-600','$150','text-slate-900','KPI: $5,200','RR: $423',0],
+    ['PROFIT','fa-solid fa-arrow-trend-up','bg-teal-50 text-teal-600','-$74','text-rose-600','KPI: $3,700','RR: -$207',0]
+  ];
+  document.getElementById('socialKpis').innerHTML = sKpis.map(([t,ic,bg,v,vc,k,r,ok]) => `
+    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
+      <div class="flex items-center justify-between mb-1"><span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">${t}</span><div class="w-6 h-6 rounded-lg ${bg} flex items-center justify-center"><i class="${ic} text-[10px]"></i></div></div>
+      <div class="text-2xl sm:text-3xl font-black ${vc} tracking-tight my-1.5">${v}</div>
+      ${ok===2?`<div class="text-[10px] font-semibold text-slate-400">${r}</div>`:`<div class="flex items-center gap-1 flex-wrap"><span class="text-[10px] font-bold text-slate-700 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded">${k}</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded border ${ok?'bg-emerald-50 text-emerald-700 border-emerald-200':'bg-rose-50 text-rose-600 border-rose-200'}">${r}</span></div>`}
+    </div>`).join('');
+
+  const thSocial = `<thead class="bg-[#f8fafc] text-slate-700 text-[10px] uppercase font-bold border-b border-slate-200">
+    <tr><th rowspan="2" class="py-2.5 px-3 text-left font-black border-r border-slate-200">Campaign (Brand)</th><th colspan="5" class="py-1 px-2 border-r border-slate-200 bg-slate-100/60 font-black">BUDGET</th><th colspan="4" class="py-1 px-2 border-r border-slate-200 bg-blue-50/40 font-black">META VIEWS</th><th colspan="2" class="py-1 px-2 border-r border-slate-200 bg-amber-50/40 font-black">PRODUCT VIEWS</th><th colspan="4" class="py-1 px-2 border-r border-slate-200 bg-indigo-50/40 font-black">PRODUCT CLICKS</th><th colspan="3" class="py-1 px-2 border-r border-slate-200 bg-cyan-50/40 font-black">LEADS</th><th colspan="3" class="py-1 px-2 border-r border-slate-200 bg-emerald-50/40 font-black">REGISTRATIONS</th><th colspan="3" class="py-1 px-2 border-r border-slate-200 bg-purple-50/40 font-black">USERS</th><th colspan="3" class="py-1 px-2 bg-teal-50/40 font-black">PERFORMANCE</th></tr>
+    <tr class="text-[9px] text-slate-500 border-t border-slate-200"><th class="py-1.5 px-2"># Days</th><th class="py-1.5 px-2">Budget (KPI)</th><th class="py-1.5 px-2 text-slate-900">Spent</th><th class="py-1.5 px-2">RR</th><th class="py-1.5 px-2 border-r border-slate-200">Daily</th><th class="py-1.5 px-2">Imp. (KPI)</th><th class="py-1.5 px-2 text-slate-900">MTD</th><th class="py-1.5 px-2">RR</th><th class="py-1.5 px-2 border-r border-slate-200">Meta Clicks</th><th class="py-1.5 px-2">Prod. Views</th><th class="py-1.5 px-2 border-r border-slate-200">V2P</th><th class="py-1.5 px-2">Clicks (KPI)</th><th class="py-1.5 px-2 text-slate-900">MTD</th><th class="py-1.5 px-2">RR</th><th class="py-1.5 px-2 border-r border-slate-200">CTR</th><th class="py-1.5 px-2">Leads (KPI)</th><th class="py-1.5 px-2 text-cyan-700">MTD</th><th class="py-1.5 px-2 border-r border-slate-200">RR</th><th class="py-1.5 px-2">Reg (KPI)</th><th class="py-1.5 px-2 text-blue-600">MTD</th><th class="py-1.5 px-2 border-r border-slate-200">RR</th><th class="py-1.5 px-2">Users (KPI)</th><th class="py-1.5 px-2">MTD</th><th class="py-1.5 px-2 border-r border-slate-200">RR</th><th class="py-1.5 px-2">S2P</th><th class="py-1.5 px-2">Revenue</th><th class="py-1.5 px-2">ROI</th></tr>
+  </thead>`;
+
+  const rowSocial = (r, ft=0) => {
+    const b = ft?'border-slate-200':'border-slate-100', g='text-emerald-600', rd='text-rose-500';
+    return `<tr class="${ft?'border-t-2 border-slate-900 bg-slate-50 font-black text-slate-900':'hover:bg-slate-50/70'}">
+      <td class="py-2.5 px-3 text-left font-bold text-slate-900 border-r ${b}">${r[0]}</td>
+      <td class="py-2 px-2">${r[1]}</td><td class="py-2 px-2">${r[2]}</td><td class="py-2 px-2 font-bold text-slate-900">${r[3]}</td><td class="py-2 px-2 font-bold ${r[28]?g:rd}">${r[4]}</td><td class="py-2 px-2 border-r ${b}">${r[5]}</td>
+      <td class="py-2 px-2">${r[6]}</td><td class="py-2 px-2 font-bold text-slate-900">${r[7]}</td><td class="py-2 px-2 font-bold ${r[29]?g:rd}">${r[8]}</td><td class="py-2 px-2 border-r ${b}">${r[9]}</td>
+      <td class="py-2 px-2">${r[10]}</td><td class="py-2 px-2 border-r ${b}">${r[11]}</td>
+      <td class="py-2 px-2">${r[12]}</td><td class="py-2 px-2 font-bold text-slate-900">${r[13]}</td><td class="py-2 px-2 font-bold ${rd}">${r[14]}</td><td class="py-2 px-2 border-r ${b}">${r[15]}</td>
+      <td class="py-2 px-2">${r[16]}</td><td class="py-2 px-2 font-bold text-cyan-700">${r[17]}</td><td class="py-2 px-2 font-bold ${r[30]?g:rd} border-r ${b}">${r[18]}</td>
+      <td class="py-2 px-2">${r[19]}</td><td class="py-2 px-2 font-bold text-blue-600">${r[20]}</td><td class="py-2 px-2 font-bold ${r[31]?g:rd} border-r ${b}">${r[21]}</td>
+      <td class="py-2 px-2">${r[22]}</td><td class="py-2 px-2 font-bold ${r[23]>0?'text-indigo-600':''}">${r[23]}</td><td class="py-2 px-2 ${rd} border-r ${b}">${r[24]}</td>
+      <td class="py-2 px-2 font-bold">${r[25]}</td><td class="py-2 px-2 font-bold ${r[26]!=='$0.00'?g:'text-slate-400'}">${r[26]}</td><td class="py-2 px-2 font-bold ${r[27].startsWith('+')?g:(r[27]==='0.0%'?'text-slate-400':rd)}">${r[27]}</td>
+    </tr>`;
+  };
+
+  const socialPlatforms = [
+    ['Meta (Facebook Ads)','bg-blue-600','fa-brands fa-facebook-f','Budget: $818.00','bg-blue-50 text-blue-700 border-blue-200','Spent: $152.00', [
+      ['V1 Imperial Sweeps',10,'$200','$76','$214','$8','30,000','5,082','14,322',372,345,7,600,60,169,'1.2%',236,25,70,59,32,90,5,1,3,'3.1%','$150.00','+97.4%',1,0,0,1],
+      ['C2 SweepzKings',4,'$163','$29','$82','$7','25,000','2,940','8,285',141,122,40,300,15,42,'0.5%',100,6,17,25,6,17,5,0,0,'0.0%','$0.00','-100.0%',0,0,0,0],
+      ['Retargeting',9,'$92','$37','$104','$4','1,000','1,432','4,036',157,154,11,100,25,70,'1.7%',100,16,45,12,6,17,2,0,0,'0.0%','$0.00','-100.0%',1,1,0,1],
+      ['ON MGM',9,'$91','$4','$11','$4','2,000',345,972,12,12,19,150,0,0,'0.0%',40,0,0,10,0,0,5,0,0,'0.0%','$0.00','-100.0%',0,0,0,0],
+      ['AB MGM',9,'$91','$3','$8','$4','2,000',168,473,7,5,33,150,0,0,'0.0%',40,0,0,10,0,0,5,0,0,'0.0%','$0.00','-100.0%',0,0,0,0],
+      ['ON LC',9,'$91','$3','$8','$4','2,000',254,716,10,9,28,150,0,0,'0.0%',40,0,0,10,0,0,5,0,0,'0.0%','$0.00','-100.0%',0,0,0,0],
+      ['SS SuperSlotz',1,'$90','$0','$0','$0','2,000',0,0,0,0,0,100,0,0,'0.0%',40,0,0,10,0,0,5,0,0,'0.0%','$0.00','0.0%',0,0,0,0],
+      ['EMAIL OPS',9,'$0','$0','$0','$0',0,0,0,0,0,0,0,0,0,'0.0%',856,112,316,224,0,0,0,0,0,'0.0%','$0.00','0.0%',0,0,0,0]
+    ], ['TOTAL META','-','$818','$152','$427','$31','64,000','10,221','28,804',699,647,138,'1,550',100,281,'1.0%','1,452',159,448,360,44,124,32,1,3,'2.3%','$150.00','-1.3%',0,0,0,0]],
+    ['Instagram Ads','bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600','fa-brands fa-instagram','Budget: $262.00','bg-rose-50 text-rose-700 border-rose-200','Spent: $72.00', [
+      ['C3 Imperial Sweeps',9,'$172','$72','$203','$7','25,000','1,738','4,898',378,372,5,600,105,296,'6.0%',160,57,161,40,48,135,5,0,0,'0.0%','$0.00','-100.0%',1,0,1,1],
+      ['SS SuperSlotz',1,'$90','$0','$0','$0','2,000',0,0,0,0,0,100,0,0,'0.0%',40,0,0,10,0,0,5,0,0,'0.0%','$0.00','0.0%',0,0,0,0]
+    ], ['TOTAL INSTAGRAM','-','$262','$72','$203','$7','27,000','1,738','4,898',378,372,5,700,105,296,'6.0%',200,57,161,50,48,135,10,0,0,'0.0%','$0.00','-100.0%',1,0,1,1]]
+  ];
+  document.getElementById('socialTables').innerHTML = socialPlatforms.map(([title,icBg,ic,bLbl,sCls,sLbl,rows,tot]) => `
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="p-4 bg-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-100">
+        <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg ${icBg} text-white flex items-center justify-center text-sm shadow-sm"><i class="${ic}"></i></div><h3 class="text-base font-extrabold text-slate-900">${title}</h3></div>
+        <div class="flex items-center gap-2"><span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-lg text-xs font-bold border border-slate-200">${bLbl}</span><span class="px-3 py-1 ${sCls} rounded-lg text-xs font-extrabold border">${sLbl}</span></div>
+      </div>
+      <div class="overflow-x-auto"><table class="w-full text-xs text-right border-collapse">${thSocial}<tbody class="divide-y divide-slate-100 text-slate-700 bg-white font-mono text-[11px]">${rows.map(r=>rowSocial(r)).join('')}</tbody><tfoot class="font-mono text-[11px]">${rowSocial(tot,1)}</tfoot></table></div>
+    </div>`).join('');
+
+  const mkDonut = (id, labels, data, colors, cur=false, leg=true, cut='68%') => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    new Chart(el, {
+      type: 'doughnut',
+      data: { labels, datasets: [{ data, backgroundColor: colors, borderWidth: 2, borderColor: '#fff' }] },
+      options: {
+        responsive: true, maintainAspectRatio: false, cutout: cut,
         plugins: {
-          legend: {
-            position: 'bottom',
-            labels: {
-              usePointStyle: true,
-              pointStyle: 'circle',
-              boxWidth: 8,
-              padding: 14,
-              font: { family: "'Inter', sans-serif", size: 11, weight: '600' },
-              color: '#334155'
-            }
-          },
+          legend: { display: leg, position: 'bottom', labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 8, padding: 14, font: { family: "'Inter', sans-serif", size: 11, weight: '600' }, color: '#334155' } },
           tooltip: {
-            backgroundColor: 'rgba(15, 23, 42, 0.9)',
-            padding: 10,
-            cornerRadius: 8,
-            titleFont: { family: "'Inter', sans-serif", size: 12, weight: 'bold' },
-            bodyFont: { family: "'Inter', sans-serif", size: 11 },
-            callbacks: {
-              label: function(context) {
-                const val = context.parsed;
-                const total = context.dataset.data.reduce((a, b) => a + b, 0);
-                const pct = total > 0 ? ((val / total) * 100).toFixed(1) : '0.0';
-                const prefix = isCurrency ? '$' : '';
-                return ` ${context.label}: ${prefix}${val.toLocaleString('en-US')} (${pct}%)`;
-              }
-            }
+            backgroundColor: 'rgba(15, 23, 42, 0.9)', padding: 10, cornerRadius: 8,
+            callbacks: { label: ctx => ` ${ctx.label}: ${cur?'$':''}${ctx.parsed.toLocaleString('en-US')} (${(ctx.parsed/ctx.dataset.data.reduce((a,b)=>a+b,0)*100).toFixed(1)}%)` }
           }
         }
-      });
-
-      // Total Registrations = 33 (Media) + 30 (Email) + 25 (Social) = 88
-      const ctxRegShare = document.getElementById('chartRegShare');
-      if (ctxRegShare) {
-        new Chart(ctxRegShare, {
-          type: 'doughnut',
-          data: {
-            labels: shareChannels,
-            datasets: [{
-              data: [33, 30, 25],
-              backgroundColor: shareColors,
-              borderWidth: 2,
-              borderColor: '#ffffff'
-            }]
-          },
-          options: getDoughnutOptions(false)
-        });
       }
-
-      // Total Users = 3 (Media) + 3 (Email) + 0 (Social) = 6
-      const ctxUsersShare = document.getElementById('chartUsersShare');
-      if (ctxUsersShare) {
-        new Chart(ctxUsersShare, {
-          type: 'doughnut',
-          data: {
-            labels: shareChannels,
-            datasets: [{
-              data: [3, 3, 0],
-              backgroundColor: shareColors,
-              borderWidth: 2,
-              borderColor: '#ffffff'
-            }]
-          },
-          options: getDoughnutOptions(false)
-        });
-      }
-
-      // Total Revenue = 410 (Media) + 438 (Email) + 0 (Social) = 848
-      const ctxRevShare = document.getElementById('chartRevenueShare');
-      if (ctxRevShare) {
-        new Chart(ctxRevShare, {
-          type: 'doughnut',
-          data: {
-            labels: shareChannels,
-            datasets: [{
-              data: [410, 438, 0],
-              backgroundColor: shareColors,
-              borderWidth: 2,
-              borderColor: '#ffffff'
-            }]
-          },
-          options: getDoughnutOptions(true)
-        });
-      }
-
-      // SECTION 2: MMR SIGNUPS DONUT (33 TOTAL)
-      const ctxLeads = document.getElementById('cplLeadShareChart');
-      if (ctxLeads) {
-        new Chart(ctxLeads.getContext('2d'), {
-          type: 'doughnut',
-          data: {
-            labels: ['CSH', 'VENE', 'SIGB', 'Otros'],
-            datasets: [{
-              data: [16, 6, 5, 6],
-              backgroundColor: ['#1e60f2', '#a855f7', '#f59e0b', '#00e676'],
-              borderWidth: 2,
-              borderColor: '#ffffff',
-              hoverOffset: 3
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            cutout: '74%',
-            plugins: {
-              legend: { display: false },
-              tooltip: {
-                backgroundColor: 'rgba(15, 23, 42, 0.9)',
-                padding: 10,
-                cornerRadius: 8,
-                titleFont: { family: "'Inter', sans-serif", size: 12, weight: 'bold' },
-                bodyFont: { family: "'Inter', sans-serif", size: 11 },
-                callbacks: {
-                  label: function(context) {
-                    const val = context.parsed;
-                    const total = 33;
-                    const pct = ((val / total) * 100).toFixed(1);
-                    return ` ${context.label}: ${val.toLocaleString()} (${pct}%)`;
-                  }
-                }
-              }
-            }
-          }
-        });
-      }
-
-      // SECTION 2: MMR REVENUE DONUT ($410 TOTAL)
-      const ctxCpr = document.getElementById('cprPerformanceChart');
-      if (ctxCpr) {
-        new Chart(ctxCpr.getContext('2d'), {
-          type: 'doughnut',
-          data: {
-            labels: ['WIZ', 'CSH', 'SIGB'],
-            datasets: [{
-              data: [150, 140, 120],
-              backgroundColor: ['#00e676', '#1e60f2', '#f59e0b'],
-              borderWidth: 2,
-              borderColor: '#ffffff',
-              hoverOffset: 3
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            cutout: '74%',
-            plugins: {
-              legend: { display: false },
-              tooltip: {
-                backgroundColor: 'rgba(15, 23, 42, 0.9)',
-                padding: 10,
-                cornerRadius: 8,
-                titleFont: { family: "'Inter', sans-serif", size: 12, weight: 'bold' },
-                bodyFont: { family: "'Inter', sans-serif", size: 11 },
-                callbacks: {
-                  label: function(context) {
-                    const val = context.parsed;
-                    const total = 410;
-                    const pct = ((val / total) * 100).toFixed(1);
-                    return ` ${context.label}: $${val.toLocaleString()} (${pct}%)`;
-                  }
-                }
-              }
-            }
-          }
-        });
-      }
-
     });
-  </script>
-
+  };
+  const ch = ['Media (MMR)', 'Email', 'Social'], chCol = ['#10b981', '#2563eb', '#a855f7'];
+  mkDonut('chartRegShare', ch, [129, 57, 92], chCol);
+  mkDonut('chartUsersShare', ch, [6, 5, 1], chCol);
+  mkDonut('chartRevenueShare', ch, [910, 502, 150], chCol, true);
+  mkDonut('cplLeadShareChart', ['CSH','WIZ','VENE','Otros'], [64, 26, 9, 30], ['#1e60f2','#a855f7','#f59e0b','#00e676'], false, false, '74%');
+  mkDonut('cprPerformanceChart', ['CSH','WIZ','FZY','SIGB'], [340, 300, 150, 120], ['#00e676','#1e60f2','#a855f7','#f59e0b'], true, false, '74%');
+});
+</script>
 </body>
 </html>
